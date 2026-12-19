@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>日本画と猫ギャラリー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3ead6; --paper2:#eadfc6; --card:#fbf6e9; --ink:#2b2620; --ink2:#6d6152;
+    --line:#d8c9a8; --shu:#b83a26; --gold:#a8842c; --indigo:#33506e;
+    --spring:#c46a86; --summer:#3d6391; --autumn:#b0512a; --winter:#5a6d7e;
+    --shadow:0 10px 30px rgba(74,58,28,.18);
+    --ar:1206/2622;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#171512; --paper2:#201c17; --card:#242019; --ink:#efe6d2; --ink2:#b3a68d;
+      --line:#453b2c; --shu:#e0684e; --gold:#cfa14e; --indigo:#8fb0d4;
+      --spring:#e09ab2; --summer:#8fb4dd; --autumn:#e08a5e; --winter:#a9bccb;
+      --shadow:0 10px 30px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Zen Kaku Gothic New",-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
+    background:
+      radial-gradient(1200px 500px at 85% -5%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 60%),
+      linear-gradient(180deg, var(--paper), var(--paper2));
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .mincho{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif}
+  button,select,input{min-height:2.5rem;font:inherit;color:inherit}
+  button{cursor:pointer}
+  a{color:var(--shu)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden}
+  .hero img{width:100%;height:min(52vh,460px);object-fit:cover;object-position:72% 62%;display:block}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg, color-mix(in srgb, var(--paper) 88%, transparent) 0%, transparent 55%),linear-gradient(0deg, var(--paper) 0%, transparent 26%)}
+  .hero-text{position:absolute;inset:0;z-index:2;display:flex;align-items:center;padding:1.2rem clamp(1rem,5vw,3.5rem)}
+  .hero h1{margin:0;font-size:clamp(2rem,6.5vw,3.6rem);letter-spacing:.14em;line-height:1.25;font-weight:800}
+  .hero h1 .cat{color:var(--shu)}
+  .hero p{margin:.7rem 0 0;font-size:clamp(.92rem,2.6vw,1.05rem);color:var(--ink2);letter-spacing:.06em}
+  .hero .seal{display:inline-grid;place-items:center;width:2.6rem;height:2.6rem;margin-top:1rem;border-radius:.45rem;background:var(--shu);color:#fff7ea;font-size:1.25rem;transform:rotate(-3deg)}
+  .vertical{position:absolute;right:clamp(.6rem,3vw,2rem);top:1rem;z-index:2;writing-mode:vertical-rl;letter-spacing:.5em;font-size:.85rem;color:color-mix(in srgb, var(--ink) 65%, transparent)}
+  @media(max-width:560px){.hero img{height:44vh;object-position:78% 60%}.vertical{display:none}}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(.9rem,4vw,2.2rem) 3rem}
+
+  /* ---------- controls ---------- */
+  .controls{position:sticky;top:0;z-index:20;margin-top:-1.4rem;background:color-mix(in srgb, var(--card) 94%, transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:1rem;box-shadow:var(--shadow);padding:.55rem .9rem .8rem}
+  .controls-head{display:flex;align-items:center;gap:.6rem;min-height:2.2rem}
+  .controls-title{font-size:.8rem;font-weight:700;letter-spacing:.18em;color:var(--ink2);white-space:nowrap}
+  .controls-summary{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.85rem;color:var(--ink2)}
+  .toggle-btn{margin-left:auto;flex:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:.3rem .85rem;min-height:2.2rem;font-weight:700;font-size:.85rem;letter-spacing:.08em}
+  .toggle-btn:active{transform:translateY(1px)}
+  .controls.collapsed{padding-bottom:.55rem}
+  .controls.collapsed .controls-body{display:none}
+  .row{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+  .controls-body .row:first-child{margin-top:.35rem}
+  .row + .row{margin-top:.55rem;padding-top:.55rem;border-top:1px dashed var(--line)}
+  .label{font-size:.8rem;font-weight:700;letter-spacing:.18em;color:var(--ink2);margin-right:.15rem}
+  .season-btn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:.34rem .9rem;font-family:"Shippori Mincho",serif;font-size:1rem;letter-spacing:.3em;text-indent:.3em;transition:all .15s}
+  .season-btn small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:.72rem;letter-spacing:0;color:var(--ink2);margin-left:.35rem}
+  .season-btn[aria-pressed="true"]{color:#fff7ea;border-color:transparent}
+  .season-btn[data-season="all"][aria-pressed="true"]{background:var(--ink)}
+  .season-btn[data-season="spring"][aria-pressed="true"]{background:var(--spring)}
+  .season-btn[data-season="summer"][aria-pressed="true"]{background:var(--summer)}
+  .season-btn[data-season="autumn"][aria-pressed="true"]{background:var(--autumn)}
+  .season-btn[data-season="winter"][aria-pressed="true"]{background:var(--winter)}
+  .season-btn[aria-pressed="true"] small{color:rgba(255,247,234,.85)}
+  .search{flex:1 1 180px;position:relative}
+  .search input{width:100%;border:1px solid var(--line);border-radius:999px;background:var(--paper);padding:.5rem 1rem .5rem 2.4rem}
+  .search svg{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);width:1rem;height:1rem;stroke:var(--ink2)}
+  select{border:1px solid var(--line);border-radius:.7rem;background:var(--paper);padding:.45rem .7rem;max-width:100%}
+  .ghost-btn{border:1px solid var(--line);background:transparent;border-radius:.7rem;padding:.45rem .9rem;font-weight:700;font-size:.88rem}
+  .ghost-btn:active{transform:translateY(1px)}
+  .size-note{font-size:.82rem;color:var(--ink2)}
+  .size-note b{color:var(--gold)}
+
+  /* ---------- gallery ---------- */
+  .count{margin:1.3rem .2rem .8rem;color:var(--ink2);font-size:.9rem;letter-spacing:.08em}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:1.1rem}
+  @media(min-width:900px){.grid{grid-template-columns:repeat(auto-fill,minmax(225px,1fr))}}
+  .work{background:var(--card);border:1px solid var(--line);border-radius:.9rem;overflow:hidden;box-shadow:0 4px 16px rgba(74,58,28,.10);display:flex;flex-direction:column}
+  .work .frame{position:relative;aspect-ratio:var(--ar);overflow:hidden;background:var(--paper2);border:0;padding:0;width:100%;display:block}
+  .work .frame img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+  .work .frame:hover img{transform:scale(1.035)}
+  .badge{position:absolute;top:.55rem;left:.55rem;z-index:2;color:#fff7ea;font-family:"Shippori Mincho",serif;letter-spacing:.35em;text-indent:.35em;font-size:.85rem;padding:.18rem .55rem;border-radius:.35rem}
+  .badge.spring{background:var(--spring)} .badge.summer{background:var(--summer)}
+  .badge.autumn{background:var(--autumn)} .badge.winter{background:var(--winter)}
+  .work .meta{padding:.75rem .85rem .9rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
+  .work h2{margin:0;font-size:1.05rem;letter-spacing:.08em}
+  .work .tags{font-size:.8rem;color:var(--ink2)}
+  .work .make{margin-top:auto;padding-top:.55rem}
+  .make-btn{width:100%;border:0;border-radius:.65rem;background:var(--shu);color:#fff7ea;font-weight:700;padding:.6rem .8rem;letter-spacing:.12em}
+  .make-btn:active{transform:translateY(1px)}
+  .empty{text-align:center;padding:3.5rem 1rem;color:var(--ink2)}
+  .empty .mincho{font-size:1.3rem;color:var(--ink);letter-spacing:.2em}
+
+  /* ---------- about / footer ---------- */
+  .about{margin-top:3rem;border-top:1px solid var(--line);padding-top:1.6rem;display:grid;gap:1rem}
+  @media(min-width:760px){.about{grid-template-columns:1fr 1fr 1fr}}
+  .about h3{margin:0 0 .4rem;font-size:1rem;letter-spacing:.2em}
+  .about p{margin:0;font-size:.9rem;line-height:1.85;color:var(--ink2)}
+  footer{margin-top:2.6rem;text-align:center;color:var(--ink2);font-size:.85rem;line-height:2}
+  footer .xlink{display:inline-block;padding:.35rem 1.1rem;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:700;color:var(--ink);background:var(--card)}
+
+  /* ---------- viewer ---------- */
+  .overlay{position:fixed;inset:0;z-index:50;background:rgba(18,14,9,.72);backdrop-filter:blur(6px);display:none;overflow-y:auto;padding:1rem .8rem calc(1.2rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .overlay.open{display:block}
+  .sheet{max-width:920px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:1.2rem;box-shadow:var(--shadow);padding:1.1rem clamp(.9rem,3.5vw,1.6rem) 1.4rem;position:relative}
+  .sheet h2{margin:.1rem 2.6rem .15rem 0;font-size:1.45rem;letter-spacing:.12em}
+  .sheet .sub{color:var(--ink2);font-size:.88rem;margin:0 0 1rem}
+  .close{position:absolute;top:.8rem;right:.8rem;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:1.15rem;line-height:1}
+  .viewer{display:grid;gap:1.3rem;justify-items:center}
+  @media(min-width:760px){.viewer{grid-template-columns:auto 1fr;align-items:start;justify-items:stretch}}
+  .phone{position:relative;background:#111;border-radius:2.4rem;padding:.55rem;box-shadow:0 18px 44px rgba(0,0,0,.4);width:min(300px,78vw)}
+  .phone.wide{width:min(520px,92vw);border-radius:1.1rem}
+  .screen{position:relative;border-radius:1.95rem;overflow:hidden;background:#000;aspect-ratio:var(--ar);touch-action:none;cursor:grab}
+  .phone.wide .screen{border-radius:.7rem}
+  .screen:active{cursor:grabbing}
+  .screen canvas{width:100%;height:100%;display:block}
+  .island{position:absolute;top:.55rem;left:50%;transform:translateX(-50%);width:34%;height:1.35rem;background:#000;border-radius:999px;display:none}
+  .lock{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;padding-top:16%;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.45);pointer-events:none}
+  .lock .date{font-size:.92rem;font-weight:500;letter-spacing:.08em}
+  .lock .time{font-size:3.4rem;font-weight:700;line-height:1.1;letter-spacing:.02em}
+  .lock .bar{margin-top:auto;margin-bottom:.65rem;width:38%;height:.3rem;border-radius:999px;background:rgba(255,255,255,.9)}
+  .panel{display:grid;gap:.95rem;align-content:start;width:100%}
+  .panel .group{border:1px solid var(--line);border-radius:.9rem;padding:.85rem .95rem;background:var(--paper)}
+  .panel h3{margin:0 0 .6rem;font-size:.82rem;letter-spacing:.22em;color:var(--ink2)}
+  .panel select{width:100%;background:var(--card)}
+  .slider-row{display:grid;grid-template-columns:4.6rem 1fr 3rem;align-items:center;gap:.6rem;font-size:.88rem;margin-top:.45rem}
+  .slider-row output{text-align:right;color:var(--ink2);font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;accent-color:var(--shu);min-height:2.2rem}
+  .check{display:flex;align-items:center;gap:.55rem;font-size:.92rem;padding:.35rem 0;cursor:pointer}
+  .check input{width:1.25rem;height:1.25rem;accent-color:var(--shu)}
+  .hint{font-size:.8rem;color:var(--ink2);line-height:1.7;margin:.5rem 0 0}
+  .download{display:block;text-align:center;background:var(--shu);color:#fff7ea;text-decoration:none;font-weight:700;letter-spacing:.14em;border-radius:.8rem;padding:.95rem 1rem;font-size:1.02rem}
+  .download:active{transform:translateY(1px)}
+  .dl-note{text-align:center;font-size:.8rem;color:var(--ink2);margin-top:.5rem}
+  .reset{width:100%}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="img/3628d02a59535063.webp" alt="雪と南天、梅の枝の下に座る黒猫の色付き日本画">
+  <div class="vertical mincho">季節の情景と猫を、色付き日本画で</div>
+  <div class="hero-text">
+    <div>
+      <h1 class="mincho">日本画と<span class="cat">猫</span></h1>
+      <p>季節の情景と色んな猫を、岩絵具と金箔の日本画で毎日。<br>お気に入りの一枚を、あなたの携帯の壁紙に。</p>
+      <span class="seal mincho" aria-hidden="true">猫</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" id="controls" aria-label="作品の絞り込みと壁紙サイズ">
+    <div class="controls-head">
+      <span class="controls-title">検索・サイズ指定</span>
+      <span class="controls-summary" id="controlsSummary" hidden></span>
+      <button class="toggle-btn" id="toggleControls" type="button" aria-expanded="true" aria-controls="controlsBody">− 最小化</button>
+    </div>
+    <div class="controls-body" id="controlsBody">
+    <div class="row" role="group" aria-label="季節で探す">
+      <span class="label">季節</span>
+      <button class="season-btn" data-season="all" aria-pressed="true">すべて<small id="c-all"></small></button>
+      <button class="season-btn" data-season="spring" aria-pressed="false">春<small id="c-spring"></small></button>
+      <button class="season-btn" data-season="summer" aria-pressed="false">夏<small id="c-summer"></small></button>
+      <button class="season-btn" data-season="autumn" aria-pressed="false">秋<small id="c-autumn"></small></button>
+      <button class="season-btn" data-season="winter" aria-pressed="false">冬<small id="c-winter"></small></button>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5.5 5.5"/></svg>
+        <input id="q" type="search" placeholder="桜、白猫、雪… キーワードで検索" aria-label="キーワードで検索">
+      </div>
+    </div>
+    <div class="row">
+      <span class="label">壁紙サイズ</span>
+      <select id="sizeSelect" aria-label="壁紙のサイズを選ぶ"></select>
+      <button class="ghost-btn" id="fitDevice" type="button">この端末に合わせる</button>
+      <span class="size-note" id="sizeNote"></span>
+    </div>
+    </div>
+  </section>
+
+  <p class="count" id="count"></p>
+  <section class="grid" id="grid" aria-live="polite"></section>
+  <div class="empty" id="empty" hidden>
+    <p class="mincho">その季節の猫は、まだ描かれていません</p>
+    <p>検索のことばを変えてみてください。</p>
+  </div>
+
+  <section class="about">
+    <div>
+      <h3 class="mincho">季節で探す</h3>
+      <p>春の桜、夏の紫陽花、秋の紅葉、冬の雪と南天。季節のボタンとキーワードで、その時期に合う一枚を探せます。</p>
+    </div>
+    <div>
+      <h3 class="mincho">機種に合わせて表示</h3>
+      <p>iPhoneシリーズ、Galaxy・Pixel・XperiaなどのAndroid、タブレットやPCまで。選んだ画面の比率で作品がそのまま表示されます。</p>
+    </div>
+    <div>
+      <h3 class="mincho">位置を決めて保存</h3>
+      <p>作品をタップすると壁紙プレビューが開きます。ドラッグやスライダーで猫と花の位置を調整して、その機種ぴったりのサイズで保存できます。</p>
+    </div>
+  </section>
+
+  <footer>
+    <a class="xlink" href="https://x.com/gomanonichijou" target="_blank" rel="noopener">X「日本画と猫」@gomanonichijou</a>
+    <p>作品はすべてAIで作成しました。個人の壁紙としてお楽しみください。</p>
+  </footer>
+</main>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <button class="close" id="closeBtn" aria-label="閉じる">✕</button>
+    <h2 class="mincho" id="sheetTitle"></h2>
+    <p class="sub" id="sheetSub"></p>
+    <div class="viewer">
+      <div class="phone" id="phone">
+        <div class="screen" id="screen">
+          <canvas id="preview" width="540" height="1170"></canvas>
+          <div class="island" id="island"></div>
+          <div class="lock" id="lock">
+            <div class="date" id="lockDate"></div>
+            <div class="time" id="lockTime"></div>
+            <div class="bar"></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="group">
+          <h3>壁紙サイズ</h3>
+          <select id="sizeSelect2" aria-label="壁紙のサイズを選ぶ"></select>
+          <p class="hint" id="sizeHint"></p>
+        </div>
+        <div class="group">
+          <h3>位置と大きさ</h3>
+          <div class="slider-row"><label for="posX">横の位置</label><input id="posX" type="range" min="0" max="100" value="50"><output id="posXOut"></output></div>
+          <div class="slider-row"><label for="posY">縦の位置</label><input id="posY" type="range" min="0" max="100" value="50"><output id="posYOut"></output></div>
+          <div class="slider-row"><label for="zoom">拡大</label><input id="zoom" type="range" min="100" max="220" value="100"><output id="zoomOut"></output></div>
+          <p class="hint">プレビューを直接ドラッグしても位置を動かせます。時計の位置に猫が重ならないよう調整してみてください。</p>
+          <button class="ghost-btn reset" id="resetBtn" type="button">位置をリセット</button>
+        </div>
+        <div class="group">
+          <h3>プレビュー表示</h3>
+          <label class="check"><input type="checkbox" id="showLock" checked> ロック画面の時計を表示</label>
+        </div>
+        <div>
+          <a class="download" id="downloadBtn" href="#" download>このサイズで保存する</a>
+          <p class="dl-note" id="dlNote"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var WORKS = [
+  { id:"kantsubaki", title:"寒椿と黒猫", season:"winter", seasonLabel:"冬",
+    img:"img/09735632eb1b8ca6.webp", cat:"黒猫", tags:["寒椿","椿","雪","黒猫","花びら"],
+    fx:62, fy:55, alt:"雪の中で落ちる寒椿の花びらを見上げる黒猫の日本画" },
+  { id:"nanten", title:"雪と南天", season:"winter", seasonLabel:"冬",
+    img:"img/6ba3e40791315532.webp", cat:"黒猫", tags:["南天","梅","雪","黒猫","赤い実"],
+    fx:58, fy:55, alt:"雪の積もる南天と梅の枝の下に座る黒猫の日本画" },
+  { id:"matsu", title:"松と南天、白猫", season:"winter", seasonLabel:"冬",
+    img:"img/e782983286de07fe.webp", cat:"白猫", tags:["松","南天","雪","白猫","お正月","松ぼっくり"],
+    fx:58, fy:55, alt:"雪の松と南天のそばに座る長毛の白猫の日本画" },
+  { id:"sakura", title:"桜と三毛猫", season:"spring", seasonLabel:"春",
+    img:"img/df4e2a8f1b8ffef8.webp", cat:"三毛猫", tags:["桜","三毛猫","花びら","お花見"],
+    fx:55, fy:55, alt:"舞う桜の花びらを見上げる三毛猫の日本画" },
+  { id:"ajisai", title:"紫陽花と朝顔、白猫", season:"summer", seasonLabel:"夏",
+    img:"img/820bc957f62e5d7e.webp", cat:"白猫", tags:["紫陽花","朝顔","白猫","雨","梅雨"],
+    fx:52, fy:58, alt:"紫陽花のそばでくつろぐ白猫と朝顔の日本画" },
+  { id:"momiji", title:"紅葉と月、キジトラ", season:"autumn", seasonLabel:"秋",
+    img:"img/8e6414e0a63b0662.webp", cat:"キジトラ", tags:["紅葉","もみじ","月","キジトラ","落ち葉"],
+    fx:55, fy:55, alt:"紅葉と満月の下で落ち葉に前足を伸ばすキジトラ猫の日本画" }
+];
+
+var SIZES = [
+  { group:"iPhone", items:[
+    { name:"iPhone 18 Pro Max", w:1320, h:2868, island:true },
+    { name:"iPhone 18 Pro", w:1206, h:2622, island:true },
+    { name:"iPhone 17 Pro Max", w:1320, h:2868, island:true },
+    { name:"iPhone 17 Pro", w:1206, h:2622, island:true },
+    { name:"iPhone 17", w:1206, h:2622, island:true },
+    { name:"iPhone Air", w:1260, h:2736, island:true },
+    { name:"iPhone 16 Pro Max", w:1320, h:2868, island:true },
+    { name:"iPhone 16 Pro", w:1206, h:2622, island:true },
+    { name:"iPhone 16 / 15 / 14 Pro", w:1179, h:2556, island:true },
+    { name:"iPhone 14 / 13 / 12", w:1170, h:2532, island:false },
+    { name:"iPhone 13 mini / 12 mini", w:1080, h:2340, island:false },
+    { name:"iPhone 11 / XR", w:828, h:1792, island:false },
+    { name:"iPhone SE（第2・3世代）", w:750, h:1334, island:false }
+  ]},
+  { group:"Android・その他の携帯", items:[
+    { name:"Galaxy S24 / S23", w:1080, h:2340 },
+    { name:"Galaxy S24 Ultra", w:1440, h:3120 },
+    { name:"Pixel 9 / 8 / 7", w:1080, h:2400 },
+    { name:"Pixel 9 Pro XL", w:1344, h:2992 },
+    { name:"Xperia 1 シリーズ", w:1644, h:3840 },
+    { name:"Xperia 10 シリーズ", w:1080, h:2520 },
+    { name:"AQUOS sense シリーズ", w:1080, h:2432 },
+    { name:"Android 汎用（9:20）", w:1080, h:2400 }
+  ]},
+  { group:"タブレット・PC・その他", items:[
+    { name:"iPad Pro 11インチ", w:1668, h:2388 },
+    { name:"iPad（第10世代）", w:1640, h:2360 },
+    { name:"PC フルHD", w:1920, h:1080 },
+    { name:"PC 4K", w:3840, h:2160 },
+    { name:"MacBook（16:10）", w:2560, h:1600 },
+    { name:"ストーリーズ / リール（9:16）", w:1080, h:1920 },
+    { name:"投稿用 縦長（4:5）", w:1080, h:1350 },
+    { name:"正方形（1:1）", w:1080, h:1080 },
+    { name:"X ヘッダー", w:1500, h:500 }
+  ]}
+];
+
+var state = { season:"all", q:"", size:null, work:null, posX:50, posY:50, zoom:100 };
+var imgCache = {};
+
+function allSizes(){
+  var out = [];
+  SIZES.forEach(function(g){ g.items.forEach(function(s){ out.push({group:g.group, name:s.name, w:s.w, h:s.h, island:!!s.island}); }); });
+  return out;
+}
+function sizeKey(s){ return s.name + "|" + s.w + "x" + s.h; }
+
+function fillSizeSelect(sel){
+  sel.innerHTML = "";
+  SIZES.forEach(function(g){
+    var og = document.createElement("optgroup"); og.label = g.group;
+    g.items.forEach(function(s){
+      var o = document.createElement("option");
+      o.value = sizeKey(s);
+      o.textContent = s.name + "（" + s.w + "×" + s.h + "）";
+      og.appendChild(o);
+    });
+    sel.appendChild(og);
+  });
+  if (state.customSize){
+    var og2 = document.createElement("optgroup"); og2.label = "この端末";
+    var o2 = document.createElement("option");
+    o2.value = sizeKey(state.customSize);
+    o2.textContent = state.customSize.name + "（" + state.customSize.w + "×" + state.customSize.h + "）";
+    og2.appendChild(o2); sel.appendChild(og2);
+  }
+  sel.value = sizeKey(state.size);
+}
+
+function updateSummary(){
+  var seasonName = {all:"すべての季節", spring:"春", summer:"夏", autumn:"秋", winter:"冬"}[state.season];
+  var text = seasonName;
+  if (state.q.trim()) text += "・「" + state.q.trim() + "」";
+  if (state.size) text += "・" + state.size.name + " " + state.size.w + "×" + state.size.h;
+  document.getElementById("controlsSummary").textContent = text;
+}
+
+function applySize(){
+  var s = state.size;
+  document.documentElement.style.setProperty("--ar", s.w + "/" + s.h);
+  document.getElementById("sizeNote").innerHTML =
+    "<b>" + s.name + "</b> " + s.w + "×" + s.h + " の比率で表示中";
+  document.getElementById("sizeHint").textContent =
+    s.name + " の画面ぴったり、" + s.w + "×" + s.h + " ピクセルで保存されます。";
+  var phone = document.getElementById("phone");
+  phone.classList.toggle("wide", s.w >= s.h);
+  document.getElementById("island").style.display =
+    (s.island && document.getElementById("showLock").checked) ? "block" : "none";
+  document.getElementById("lock").style.display =
+    (s.h > s.w && document.getElementById("showLock").checked) ? "flex" : "none";
+  updateSummary();
+  drawPreview();
+}
+
+function setSizeByKey(key){
+  var list = allSizes();
+  if (state.customSize) list.push(state.customSize);
+  for (var i=0;i<list.length;i++){
+    if (sizeKey(list[i]) === key){ state.size = list[i]; break; }
+  }
+  fillSizeSelect(document.getElementById("sizeSelect"));
+  fillSizeSelect(document.getElementById("sizeSelect2"));
+  applySize();
+}
+
+/* ---------- gallery ---------- */
+function renderCounts(){
+  var counts = { all:WORKS.length, spring:0, summer:0, autumn:0, winter:0 };
+  WORKS.forEach(function(w){ counts[w.season]++; });
+  Object.keys(counts).forEach(function(k){
+    document.getElementById("c-" + k).textContent = counts[k] + "点";
+  });
+}
+
+function filtered(){
+  var q = state.q.trim();
+  return WORKS.filter(function(w){
+    if (state.season !== "all" && w.season !== state.season) return false;
+    if (!q) return true;
+    var hay = w.title + " " + w.cat + " " + w.seasonLabel + " " + w.tags.join(" ");
+    return hay.indexOf(q) !== -1;
+  });
+}
+
+function renderGrid(){
+  var list = filtered();
+  var grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  list.forEach(function(w){
+    var card = document.createElement("article");
+    card.className = "work";
+    card.innerHTML =
+      '<button class="frame" type="button" aria-label="' + w.title + 'を壁紙プレビューで開く">' +
+        '<span class="badge ' + w.season + '">' + w.seasonLabel + '</span>' +
+        '<img src="' + w.img + '" alt="' + w.alt + '" loading="lazy" style="object-position:' + w.fx + '% ' + w.fy + '%">' +
+      '</button>' +
+      '<div class="meta">' +
+        '<h2 class="mincho">' + w.title + '</h2>' +
+        '<div class="tags">' + w.tags.join(" ・ ") + '</div>' +
+        '<div class="make"><button class="make-btn" type="button">壁紙にする</button></div>' +
+      '</div>';
+    card.querySelector(".frame").addEventListener("click", function(){ openViewer(w); });
+    card.querySelector(".make-btn").addEventListener("click", function(){ openViewer(w); });
+    grid.appendChild(card);
+  });
+  document.getElementById("empty").hidden = list.length > 0;
+  var seasonName = {all:"すべての季節", spring:"春", summer:"夏", autumn:"秋", winter:"冬"}[state.season];
+  document.getElementById("count").textContent =
+    seasonName + "の作品 " + list.length + "点" + (state.q.trim() ? "（「" + state.q.trim() + "」で検索中）" : "");
+  updateSummary();
+}
+
+/* ---------- viewer / wallpaper ---------- */
+function loadImage(src, cb){
+  if (imgCache[src]){ cb(imgCache[src]); return; }
+  var im = new Image();
+  im.onload = function(){ imgCache[src] = im; cb(im); };
+  im.src = src;
+}
+
+function drawInto(canvas, W, H){
+  if (!state.work) return;
+  loadImage(state.work.img, function(im){
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    var base = Math.max(W / im.naturalWidth, H / im.naturalHeight);
+    var s = base * (state.zoom / 100);
+    var dw = im.naturalWidth * s, dh = im.naturalHeight * s;
+    var dx = (W - dw) * (state.posX / 100);
+    var dy = (H - dh) * (state.posY / 100);
+    ctx.fillStyle = "#f3ead6"; ctx.fillRect(0,0,W,H);
+    ctx.drawImage(im, dx, dy, dw, dh);
+  });
+}
+
+function drawPreview(){
+  if (!state.work) return;
+  var s = state.size;
+  var scale = 540 / s.w;
+  drawInto(document.getElementById("preview"), 540, Math.round(s.h * scale));
+  updateDownload();
+}
+
+var dlUrl = null;
+function updateDownload(){
+  if (!state.work) return;
+  var s = state.size;
+  var btn = document.getElementById("downloadBtn");
+  document.getElementById("dlNote").textContent =
+    state.work.title + " ・ " + s.w + "×" + s.h + " ・ JPEG";
+  loadImage(state.work.img, function(im){
+    var c = document.createElement("canvas");
+    c.width = s.w; c.height = s.h;
+    var ctx = c.getContext("2d");
+    var base = Math.max(s.w / im.naturalWidth, s.h / im.naturalHeight);
+    var sc = base * (state.zoom / 100);
+    var dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+    var dx = (s.w - dw) * (state.posX / 100);
+    var dy = (s.h - dh) * (state.posY / 100);
+    ctx.fillStyle = "#f3ead6"; ctx.fillRect(0,0,s.w,s.h);
+    ctx.drawImage(im, dx, dy, dw, dh);
+    c.toBlob(function(blob){
+      if (!blob) return;
+      if (dlUrl) URL.revokeObjectURL(dlUrl);
+      dlUrl = URL.createObjectURL(blob);
+      btn.href = dlUrl;
+      btn.download = "nihonga-neko-" + state.work.id + "-" + s.w + "x" + s.h + ".jpg";
+    }, "image/jpeg", 0.92);
+  });
+}
+
+function syncSliders(){
+  document.getElementById("posX").value = state.posX;
+  document.getElementById("posY").value = state.posY;
+  document.getElementById("zoom").value = state.zoom;
+  document.getElementById("posXOut").textContent = state.posX + "%";
+  document.getElementById("posYOut").textContent = state.posY + "%";
+  document.getElementById("zoomOut").textContent = state.zoom + "%";
+}
+
+function resetPosition(){
+  state.posX = state.work.fx; state.posY = state.work.fy; state.zoom = 100;
+  syncSliders(); drawPreview();
+}
+
+function openViewer(w){
+  state.work = w;
+  document.getElementById("sheetTitle").textContent = w.title;
+  document.getElementById("sheetSub").textContent =
+    w.seasonLabel + " ・ " + w.tags.join("、") + "　―　AIで作成しました";
+  document.getElementById("overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+  updateClock();
+  resetPosition();
+  applySize();
+  document.getElementById("closeBtn").focus();
+}
+function closeViewer(){
+  document.getElementById("overlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function updateClock(){
+  var now = new Date();
+  var days = ["日","月","火","水","木","金","土"];
+  document.getElementById("lockDate").textContent =
+    (now.getMonth()+1) + "月" + now.getDate() + "日（" + days[now.getDay()] + "）";
+  var h = now.getHours(), m = now.getMinutes();
+  document.getElementById("lockTime").textContent = h + ":" + (m < 10 ? "0" : "") + m;
+}
+
+/* ---------- events ---------- */
+document.getElementById("toggleControls").addEventListener("click", function(){
+  var controls = document.getElementById("controls");
+  var collapsed = controls.classList.toggle("collapsed");
+  this.setAttribute("aria-expanded", collapsed ? "false" : "true");
+  this.textContent = collapsed ? "＋ 開く" : "− 最小化";
+  document.getElementById("controlsSummary").hidden = !collapsed;
+});
+document.querySelectorAll(".season-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    state.season = btn.getAttribute("data-season");
+    document.querySelectorAll(".season-btn").forEach(function(b){
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+    renderGrid();
+  });
+});
+document.getElementById("q").addEventListener("input", function(e){
+  state.q = e.target.value; renderGrid();
+});
+document.getElementById("sizeSelect").addEventListener("change", function(e){ setSizeByKey(e.target.value); });
+document.getElementById("sizeSelect2").addEventListener("change", function(e){ setSizeByKey(e.target.value); });
+document.getElementById("fitDevice").addEventListener("click", function(){
+  var dpr = Math.min(window.devicePixelRatio || 1, 3);
+  var w = Math.round(screen.width * dpr), h = Math.round(screen.height * dpr);
+  if (h < w){ var t = w; w = h; h = t; }
+  state.customSize = { name:"この端末", w:w, h:h, island:false };
+  state.size = state.customSize;
+  fillSizeSelect(document.getElementById("sizeSelect"));
+  fillSizeSelect(document.getElementById("sizeSelect2"));
+  applySize();
+});
+["posX","posY","zoom"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", function(e){
+    state[id] = Number(e.target.value);
+    syncSliders(); drawPreview();
+  });
+});
+document.getElementById("resetBtn").addEventListener("click", resetPosition);
+document.getElementById("showLock").addEventListener("change", applySize);
+document.getElementById("closeBtn").addEventListener("click", closeViewer);
+document.getElementById("overlay").addEventListener("click", function(e){
+  if (e.target === e.currentTarget) closeViewer();
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape") closeViewer();
+});
+
+/* drag to pan */
+(function(){
+  var screen = document.getElementById("screen");
+  var dragging = false, lastX = 0, lastY = 0;
+  screen.addEventListener("pointerdown", function(e){
+    dragging = true; lastX = e.clientX; lastY = e.clientY;
+    screen.setPointerCapture(e.pointerId);
+  });
+  screen.addEventListener("pointermove", function(e){
+    if (!dragging || !state.work) return;
+    var rect = screen.getBoundingClientRect();
+    var dxPct = (e.clientX - lastX) / rect.width * 100;
+    var dyPct = (e.clientY - lastY) / rect.height * 100;
+    lastX = e.clientX; lastY = e.clientY;
+    /* dragging right should reveal the left side of the picture */
+    state.posX = Math.max(0, Math.min(100, Math.round(state.posX - dxPct * 1.6)));
+    state.posY = Math.max(0, Math.min(100, Math.round(state.posY - dyPct * 1.6)));
+    syncSliders(); drawPreview();
+  });
+  ["pointerup","pointercancel"].forEach(function(ev){
+    screen.addEventListener(ev, function(){ dragging = false; });
+  });
+})();
+
+/* ---------- init ---------- */
+state.size = allSizes()[4]; /* iPhone 17 */
+fillSizeSelect(document.getElementById("sizeSelect"));
+fillSizeSelect(document.getElementById("sizeSelect2"));
+renderCounts();
+renderGrid();
+applySize();
+setInterval(updateClock, 30000);
+</script>
+</body>
+</html>
