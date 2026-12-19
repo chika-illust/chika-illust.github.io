@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="渋谷原宿ポップ堂（X @viva_shibuya）の公開ギャラリー。原宿ポップと病みかわいいの手書き風イラストを、キーワード検索とタグで探せます。AIで作成しました。フリー素材です。" />
+<link rel="icon" href="data:," />
+<title>渋谷原宿ポップ堂ギャラリー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#ffeef8; --surface:rgba(255,255,255,.72); --surface-solid:#fffafd;
+    --text:#24102b; --dim:#7d5f86; --border:#24102b;
+    --accent:#ff2e88; --accent-ink:#ffffff; --violet:#7b3fe4; --cyan:#00cfff;
+    --yami-red:#c93a4b; --yellow:#ffe600; --mint:#2ee6a8;
+    --dot:rgba(255,46,136,.16); --chip:rgba(255,255,255,.66); --radius:20px;
+    --holo:linear-gradient(120deg,#ff2e88,#ff8ac2 22%,#ffe600 42%,#2ee6a8 60%,#00cfff 78%,#7b3fe4);
+    --glass-shadow:0 10px 34px rgba(255,46,136,.20),0 2px 0 rgba(255,255,255,.9) inset;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d0718; --surface:rgba(38,22,58,.66); --surface-solid:#1d1230;
+      --text:#fdf2ff; --dim:#c9a9dd; --border:#fdf2ff;
+      --accent:#ff4d9d; --accent-ink:#ffffff; --violet:#b388ff; --cyan:#38e1ff;
+      --yami-red:#ff7d9c; --dot:rgba(56,225,255,.16); --chip:rgba(56,34,84,.7);
+      --glass-shadow:0 10px 38px rgba(255,46,136,.34),0 0 24px rgba(0,207,255,.20),0 1px 0 rgba(255,255,255,.22) inset;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--text);overflow-x:hidden;position:relative;
+    font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI",system-ui,sans-serif;
+    background:
+      radial-gradient(560px 380px at 8% -4%, rgba(255,46,136,.34), transparent 62%),
+      radial-gradient(620px 420px at 96% 6%, rgba(0,207,255,.30), transparent 62%),
+      radial-gradient(700px 520px at 50% 108%, rgba(123,63,228,.28), transparent 64%),
+      linear-gradient(rgba(123,63,228,.075) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(123,63,228,.075) 1px, transparent 1px),
+      var(--bg);
+    background-size:auto,auto,auto,34px 34px,34px 34px,auto;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  /* 浮遊する星・ハートのきらめき */
+  .sparkles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .sparkles span{position:absolute;font-weight:900;opacity:.55;text-shadow:0 0 12px currentColor}
+  .sparkles span:nth-child(1){left:4%;top:9%;color:var(--accent);font-size:22px}
+  .sparkles span:nth-child(2){left:90%;top:14%;color:var(--cyan);font-size:26px}
+  .sparkles span:nth-child(3){left:12%;top:44%;color:var(--violet);font-size:17px}
+  .sparkles span:nth-child(4){left:94%;top:52%;color:var(--accent);font-size:19px}
+  .sparkles span:nth-child(5){left:6%;top:78%;color:var(--cyan);font-size:20px}
+  .sparkles span:nth-child(6){left:87%;top:86%;color:var(--yellow);font-size:23px}
+  .sparkles span:nth-child(7){left:46%;top:4%;color:var(--mint);font-size:15px}
+  .sparkles span:nth-child(8){left:70%;top:34%;color:var(--accent);font-size:14px}
+  @media (prefers-reduced-motion:no-preference){
+    .sparkles span{animation:floaty 5.5s ease-in-out infinite alternate}
+    .sparkles span:nth-child(even){animation-duration:7s;animation-delay:-2.4s}
+    @keyframes floaty{from{transform:translateY(-7px) rotate(-9deg)}to{transform:translateY(10px) rotate(11deg)}}
+  }
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px;position:relative;z-index:1}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:30px}
+  .hero-top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 14px}
+  h1{
+    margin:0;font-size:clamp(32px,6.4vw,50px);font-weight:900;letter-spacing:.01em;line-height:1.14;
+    background:linear-gradient(100deg,var(--text) 8%,var(--accent) 34%,var(--violet) 55%,var(--cyan) 78%,var(--text) 98%);
+    background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(2px 2px 0 rgba(255,230,0,.85)) drop-shadow(0 0 16px rgba(255,46,136,.30));
+  }
+  @media (prefers-reduced-motion:no-preference){
+    h1{animation:holo-slide 7s ease-in-out infinite alternate}
+    @keyframes holo-slide{from{background-position:0% 50%}to{background-position:100% 50%}}
+  }
+  .catch{margin:0 0 7px;font-weight:900;color:var(--dim);font-size:15px}
+  .notice{
+    display:inline-flex;flex-wrap:wrap;gap:4px 10px;align-items:center;
+    margin-top:16px;padding:9px 16px;font-weight:900;font-size:14px;border-radius:26px;line-height:1.55;
+    background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--holo) border-box;
+    border:2px solid transparent;box-shadow:var(--glass-shadow);-webkit-
+  }
+  .notice .heart{color:var(--accent);text-shadow:0 0 10px var(--accent)}
+  .hero-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+  @media(min-width:720px){.hero-pair{gap:24px}}
+  .hero-card{
+    position:relative;display:block;width:100%;padding:0;text-align:left;overflow:hidden;border-radius:22px;
+    background:linear-gradient(var(--surface-solid),var(--surface-solid)) padding-box,var(--holo) border-box;
+    border:3px solid transparent;
+  }
+  .hero-card.pop{transform:rotate(-1.1deg);box-shadow:0 16px 40px rgba(255,46,136,.38),0 0 0 2px rgba(255,255,255,.5) inset}
+  .hero-card.yami{transform:rotate(1.1deg);box-shadow:0 16px 40px rgba(123,63,228,.40),0 0 0 2px rgba(255,255,255,.5) inset}
+  .hero-card::after,.card-img::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+    background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.42) 46%,rgba(0,207,255,.20) 52%,transparent 66%);
+    background-size:260% 100%;background-position:120% 0;mix-blend-mode:screen;
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .hero-card::after{animation:shine 4.6s ease-in-out infinite}
+    .hero-card.yami::after{animation-delay:2.2s}
+    @keyframes shine{0%,55%{background-position:125% 0}88%,100%{background-position:-45% 0}}
+  }
+  .hero-card img{display:block;width:100%;aspect-ratio:9/12;object-fit:cover;object-position:top}
+  @media(min-width:720px){.hero-card img{aspect-ratio:9/11}}
+  .hero-card .cap{
+    display:block;padding:11px 15px 13px;font-weight:900;font-size:16px;line-height:1.35;
+    background:linear-gradient(90deg,rgba(255,46,136,.14),rgba(0,207,255,.14));
+  }
+  .badge{
+    position:absolute;top:11px;left:11px;transform:rotate(-3deg);z-index:3;
+    padding:4px 12px;border:2px solid #fff;border-radius:999px;color:#fff;
+    font-size:12px;font-weight:900;letter-spacing:.03em;
+    background:linear-gradient(100deg,var(--accent),var(--violet));
+    box-shadow:0 4px 16px rgba(255,46,136,.55),0 0 14px rgba(255,46,136,.45);
+  }
+  .badge.yami{background:linear-gradient(100deg,#171217,#4a1042);box-shadow:0 4px 16px rgba(23,18,23,.55),0 0 14px rgba(201,58,75,.6)}
+
+  /* ---------- ticker ---------- */
+  .ticker{
+    margin-top:26px;overflow:hidden;border-radius:999px;padding:8px 0;
+    background:linear-gradient(90deg,var(--accent),var(--violet),var(--cyan));color:#fff;
+    box-shadow:0 10px 28px rgba(123,63,228,.38);border:2px solid rgba(255,255,255,.75);
+  }
+  .ticker-track{display:flex;width:max-content;white-space:nowrap;font-weight:900;font-size:13.5px;letter-spacing:.14em}
+  .ticker-track span{padding-right:28px}
+  @media (prefers-reduced-motion:no-preference){
+    .ticker-track{animation:ticker 22s linear infinite}
+    @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  }
+
+  /* ---------- links ---------- */
+  .links{margin-top:26px}
+  .links h2,.section-title{margin:0;font-size:17px;font-weight:900}
+  .links h2 .star{color:var(--accent);text-shadow:0 0 10px var(--accent)}
+  .link-row{display:flex;flex-wrap:wrap;gap:11px;margin-top:11px}
+  .link-btn{
+    display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:9px 17px;border-radius:999px;
+    background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--holo) border-box;
+    border:2px solid transparent;box-shadow:var(--glass-shadow);-webkit-
+    font-weight:900;font-size:14px;text-decoration:none;
+  }
+  .link-btn:active{transform:translateY(2px)}
+  .link-btn.dark{background:linear-gradient(100deg,#171217,#3b0f4f);color:#fff;border:2px solid rgba(255,255,255,.8);box-shadow:0 10px 26px rgba(23,18,23,.42),0 0 18px rgba(123,63,228,.45)}
+  .link-btn small{font-weight:700;opacity:.68;font-size:12px}
+  .link-btn .heart{color:var(--accent);text-shadow:0 0 9px var(--accent)}
+
+  /* ---------- controls ---------- */
+  .controls{margin-top:36px}
+  .searchbox{
+    display:flex;align-items:center;gap:8px;padding:3px 9px 3px 17px;border-radius:999px;
+    background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--holo) border-box;
+    border:2.5px solid transparent;box-shadow:var(--glass-shadow);-webkit-
+  }
+  .searchbox:focus-within{box-shadow:0 0 0 3px rgba(0,207,255,.45),0 12px 36px rgba(255,46,136,.36)}
+  .searchbox .icon{font-weight:900;color:var(--accent);font-size:19px;flex:none;text-shadow:0 0 10px var(--accent)}
+  .searchbox input{flex:1;min-width:0;border:0;background:transparent;outline:none;padding:11px 0;font-size:16px;font-weight:700}
+  .searchbox input::placeholder{color:var(--dim);font-weight:500}
+  .search-clear{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:transparent;font-size:18px;font-weight:900;color:var(--dim);display:none;align-items:center;justify-content:center}
+  .search-clear.show{display:flex}
+  .cat-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:17px;align-items:center}
+  .cat-btn{
+    min-height:46px;padding:8px 19px;border-radius:999px;font-weight:900;font-size:15px;
+    background:var(--surface);border:2px solid var(--border);
+    box-shadow:3px 3px 0 var(--border);-webkit-
+  }
+  .cat-btn .count{font-size:12px;opacity:.65;margin-left:5px}
+  .cat-btn[aria-pressed="true"]{
+    background:linear-gradient(100deg,var(--accent),var(--violet));color:#fff;border-color:#fff;
+    box-shadow:0 8px 24px rgba(255,46,136,.5),0 0 18px rgba(255,46,136,.45);
+  }
+  .cat-btn.yami-btn[aria-pressed="true"]{background:linear-gradient(100deg,#171217,#57124d);box-shadow:0 8px 24px rgba(23,18,23,.5),0 0 18px rgba(201,58,75,.55)}
+  .sort-wrap{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:900;color:var(--dim)}
+  .sort-wrap select{
+    min-height:42px;padding:6px 11px;border:2px solid var(--border);border-radius:999px;
+    background:var(--surface);font-weight:900;font-size:14px;box-shadow:3px 3px 0 var(--border);
+  }
+  .tag-toggle-row{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+  .tag-toggle{
+    display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;
+    font-weight:900;font-size:14.5px;background:var(--surface);border:2px solid var(--border);
+    box-shadow:3px 3px 0 var(--border);
+  }
+  .tag-toggle .hash{color:var(--accent);text-shadow:0 0 9px var(--accent)}
+  .tag-toggle .chev{display:inline-block;font-size:12px;transition:transform .2s ease}
+  .tag-toggle[aria-expanded="true"]{
+    background:linear-gradient(100deg,var(--violet),var(--cyan));color:#fff;border-color:#fff;
+    box-shadow:0 8px 24px rgba(0,207,255,.45),0 0 16px rgba(123,63,228,.45);
+  }
+  .tag-toggle[aria-expanded="true"] .hash{color:#fff;text-shadow:none}
+  .tag-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .tag-selected{
+    display:none;align-items:center;justify-content:center;min-width:23px;height:23px;padding:0 7px;
+    border-radius:999px;background:linear-gradient(100deg,var(--accent),var(--violet));color:#fff;
+    font-size:12px;font-weight:900;box-shadow:0 3px 10px rgba(255,46,136,.5);
+  }
+  .tag-selected.show{display:inline-flex}
+  .tag-toggle[aria-expanded="true"] .tag-selected{background:#fff;color:var(--violet)}
+  .tag-panel{display:none}
+  .tag-panel.open{display:block}
+  .tag-panel .hint{margin:12px 0 0;font-size:12px;font-weight:700;color:var(--dim)}
+  .tag-cloud{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .tag-chip{
+    min-height:39px;padding:6px 14px;border-radius:999px;font-weight:900;font-size:13.5px;
+    background:var(--chip);border:2px solid var(--border);-webkit-
+  }
+  .tag-chip .count{font-size:11px;opacity:.6;margin-left:4px}
+  .tag-chip[aria-pressed="true"]{
+    background:linear-gradient(100deg,var(--violet),var(--cyan));color:#fff;border-color:#fff;
+    box-shadow:0 6px 20px rgba(0,207,255,.5),0 0 15px rgba(123,63,228,.5);
+  }
+  .result-line{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+  .result-line p{margin:0;font-weight:900;font-size:16px}
+  .result-line .sub{color:var(--dim);font-weight:700;font-size:13px}
+  .clear-btn{
+    min-height:39px;padding:6px 15px;border:2px solid var(--border);border-radius:999px;
+    background:var(--surface);font-weight:900;font-size:13px;display:none;box-shadow:3px 3px 0 var(--border);
+  }
+  .clear-btn.show{display:inline-block}
+
+  /* ---------- grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:15px}
+  @media(min-width:720px){.grid{grid-template-columns:repeat(3,1fr);gap:23px}}
+  .card{
+    border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;
+    background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--holo) border-box;
+    border:2.5px solid transparent;box-shadow:var(--glass-shadow);-webkit-
+  }
+  .card.yami{
+    background:linear-gradient(var(--surface),var(--surface)) padding-box,
+      linear-gradient(120deg,#171217,#c93a4b 34%,#ff8ac2 58%,#7b3fe4) border-box;
+  }
+  .card-img{position:relative;display:block;width:100%;padding:0;border:0;background:none}
+  .card-img img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
+  .card-body{padding:11px 14px 13px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card-meta{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:900;flex-wrap:wrap}
+  .card-meta .date{color:var(--dim);letter-spacing:.04em}
+  .cat-label{padding:2px 10px;border:1.5px solid #fff;border-radius:999px;color:#fff;background:linear-gradient(100deg,var(--accent),var(--violet));box-shadow:0 3px 12px rgba(255,46,136,.45)}
+  .cat-label.yami{background:linear-gradient(100deg,#171217,#57124d)}
+  .card h3{margin:0;font-size:16px;font-weight:900;line-height:1.4}
+  .mini-tag{
+    min-height:33px;padding:3px 11px;border:1.5px solid var(--border);border-radius:999px;
+    background:var(--chip);font-size:12px;font-weight:900;
+  }
+  .mini-tag[aria-pressed="true"]{background:linear-gradient(100deg,var(--violet),var(--cyan));color:#fff;border-color:#fff;box-shadow:0 4px 14px rgba(0,207,255,.5)}
+  .x-link{display:inline-flex;align-items:center;gap:6px;min-height:37px;margin-top:6px;font-size:13px;font-weight:900;text-decoration:none}
+  .x-link .xmark{
+    display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;flex:none;
+    background:linear-gradient(135deg,#171217,#57124d);color:#fff;border-radius:7px;font-size:12px;
+    box-shadow:0 3px 10px rgba(23,18,23,.4);
+  }
+  .x-link:hover{text-decoration:underline}
+  .empty{
+    display:none;margin-top:15px;padding:40px 20px;text-align:center;border-radius:var(--radius);
+    background:var(--surface);border:2px dashed var(--accent);
+  }
+  .empty.show{display:block}
+  .empty p{margin:0 0 6px;font-weight:900;font-size:17px}
+  .empty .sub{color:var(--dim);font-size:14px;font-weight:700}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:54px;padding:22px;border-radius:var(--radius);
+    background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--holo) border-box;
+    border:2px solid transparent;box-shadow:var(--glass-shadow);font-weight:900;font-size:14px;line-height:1.7}
+  footer .small{color:var(--dim);font-size:13px;font-weight:700}
+
+  /* ---------- lightbox ---------- */
+  dialog{
+    border:3px solid transparent;border-radius:24px;color:var(--text);padding:0;
+    background:linear-gradient(var(--surface-solid),var(--surface-solid)) padding-box,var(--holo) border-box;
+    max-width:min(680px,calc(100vw - 24px));width:100%;max-height:calc(100dvh - 24px);
+    box-shadow:0 24px 70px rgba(255,46,136,.45),0 0 42px rgba(0,207,255,.35);
+  }
+  dialog::backdrop{background:rgba(18,4,28,.74);max-height:calc(100dvh - 30px)}
+  .lb-img-wrap{position:relative;background:#fff}
+  .lb-img{display:block;width:100%;max-height:62dvh;object-fit:contain;background:#fff}
+  .lb-close{
+    position:absolute;top:11px;right:11px;width:43px;height:43px;border-radius:50%;z-index:3;
+    border:2px solid #fff;background:linear-gradient(135deg,var(--accent),var(--violet));color:#fff;
+    font-size:19px;font-weight:900;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 18px rgba(255,46,136,.55);
+  }
+  .lb-body{padding:17px 19px 21px}
+  .lb-body h3{margin:7px 0 0;font-size:22px;font-weight:900;line-height:1.4}
+  .lb-note{margin:8px 0 0;color:var(--dim);font-weight:500;font-size:14.5px;line-height:1.65}
+  .lb-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .lb-nav{display:flex;gap:10px;margin-top:19px}
+  .lb-nav button{
+    flex:1;min-height:47px;border:2px solid var(--border);border-radius:999px;
+    background:var(--surface);font-weight:900;font-size:14px;box-shadow:3px 3px 0 var(--border);
+  }
+  .lb-nav button:disabled{opacity:.35;box-shadow:none;cursor:default}
+  .lb-x{
+    display:flex;align-items:center;justify-content:center;gap:8px;min-height:49px;margin-top:13px;
+    background:linear-gradient(100deg,#171217,#57124d);color:#fff;border:2px solid rgba(255,255,255,.85);
+    border-radius:999px;font-weight:900;font-size:15px;text-decoration:none;
+    box-shadow:0 10px 26px rgba(23,18,23,.42),0 0 18px rgba(255,46,136,.35);
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .card{animation:pop .32s cubic-bezier(.2,1.4,.4,1) both}
+    @keyframes pop{from{transform:scale(.95) translateY(6px)}to{transform:scale(1) translateY(0)}}
+  }
+</style>
+</head>
+<body>
+<div class="sparkles" aria-hidden="true"><span>★</span><span>✦</span><span>♥</span><span>★</span><span>✦</span><span>♥</span><span>✦</span><span>★</span></div>
+<main class="wrap">
+
+  <!-- ===== ヘッダー ===== -->
+  <section class="hero" aria-label="渋谷原宿ポップ堂について">
+    <div class="hero-top">
+      <h1>渋谷<span class="pink">原宿ポップ</span>堂<span class="star" aria-hidden="true">★</span></h1>
+      <p class="catch">原宿ポップ ★ 病みかわいい — 手書き感重視の尖ったやつ置き場</p>
+    </div>
+    <p class="notice"><span class="heart" aria-hidden="true">♥</span> AIで作成しました ／ フリー素材です。フォローお願いします🙇‍♀️</p>
+
+    <div class="hero-pair" id="heroPair"></div>
+
+    
+    <div class="ticker" aria-hidden="true"><div class="ticker-track">
+      <span>★ HARAJUKU POP</span><span>♥ YAMI KAWAII</span><span>✦ FREE MATERIAL</span><span>★ AI ILLUSTRATION</span><span>♥ SHIBUYA HARAJUKU POP-DO</span><span>✦ @viva_shibuya</span>
+      <span>★ HARAJUKU POP</span><span>♥ YAMI KAWAII</span><span>✦ FREE MATERIAL</span><span>★ AI ILLUSTRATION</span><span>♥ SHIBUYA HARAJUKU POP-DO</span><span>✦ @viva_shibuya</span>
+    </div></div>
+
+    <nav class="links" aria-label="リンク">
+      <h2><span class="star" aria-hidden="true">★</span> あわせてどうぞ</h2>
+      <div class="link-row">
+        <a class="link-btn dark" href="https://x.com/viva_shibuya" target="_blank" rel="noreferrer"
+           aria-label="Xの渋谷原宿ポップ堂アカウント @viva_shibuya を開く">
+          X @viva_shibuya <small>渋谷原宿ポップ堂</small>
+        </a>
+        <a class="link-btn pinkshadow" href="../kawaii/"
+           aria-label="姉妹ギャラリー「かわいいイラストギャラリー」へ移動">
+          <span class="heart" aria-hidden="true">♥</span> かわいいイラストギャラリー <span aria-hidden="true">→</span>
+        </a>
+        <a class="link-btn" href="https://x.com/illust20261224" target="_blank" rel="noreferrer"
+           aria-label="Xのかわいいイラストアカウント @illust20261224 を開く">
+          X @illust20261224 <small>かわいいイラスト</small>
+        </a>
+      </div>
+    </nav>
+  </section>
+
+  <!-- ===== 検索・絞り込み ===== -->
+  <section class="controls" aria-label="作品を探す">
+    <div class="searchbox">
+      <span class="icon" aria-hidden="true">⌕</span>
+      <label class="sr-only" for="search">作品を検索（タイトル・カテゴリ・タグ・日付）</label>
+      <input id="search" type="search" autocomplete="off"
+             placeholder="タイトル・タグ・日付で検索（例：うさぎ / 2026.12）">
+      <button class="search-clear" id="searchClear" type="button" aria-label="検索ワードを消す">×</button>
+    </div>
+
+    <div class="cat-row" role="group" aria-label="カテゴリで絞り込み">
+      <button class="cat-btn" type="button" data-cat="all" aria-pressed="true">すべて<span class="count" id="countAll"></span></button>
+      <button class="cat-btn" type="button" data-cat="harajuku" aria-pressed="false">★ 原宿ポップ<span class="count" id="countHarajuku"></span></button>
+      <button class="cat-btn yami-btn" type="button" data-cat="yami" aria-pressed="false">♥ 病みかわいい<span class="count" id="countYami"></span></button>
+      <span class="sort-wrap">
+        <label for="sort">並び順</label>
+        <select id="sort">
+          <option value="new" selected>新しい順</option>
+          <option value="old">古い順</option>
+        </select>
+      </span>
+    </div>
+
+    <div class="tag-toggle-row">
+      <button class="tag-toggle" id="tagToggle" type="button" aria-expanded="false" aria-controls="tagPanel">
+        <span class="hash" aria-hidden="true">#</span> タグで絞り込む
+        <span class="tag-selected" id="tagSelected" aria-label="選択中のタグ数"></span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </button>
+    </div>
+    <div class="tag-panel" id="tagPanel" hidden>
+      <p class="hint">タップでON/OFF・複数選択OK</p>
+      <div class="tag-cloud" id="tagCloud"></div>
+    </div>
+
+    <div class="result-line">
+      <p id="resultCount" aria-live="polite"></p>
+      <span class="sub" id="resultSub"></span>
+      <button class="clear-btn" id="clearAll" type="button">絞り込みをぜんぶ解除</button>
+    </div>
+  </section>
+
+  <!-- ===== 作品一覧 ===== -->
+  <section aria-label="作品一覧">
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">
+      <p>見つからなかった…</p>
+      <p class="sub">検索ワードやタグを減らしてみてね。</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>掲載イラストはすべてAIで作成しました。フリー素材です。フォローお願いします🙇‍♀️</p>
+    <p class="small">
+      新作は <a href="https://x.com/viva_shibuya" target="_blank" rel="noreferrer">X @viva_shibuya（渋谷原宿ポップ堂）</a> で投稿中。
+      ほんわか系は姉妹ギャラリー <a href="../kawaii/">かわいいイラストギャラリー</a> へどうぞ。
+    </p>
+  </footer>
+</main>
+
+<!-- ===== 拡大表示 ===== -->
+<dialog id="lightbox" aria-label="作品の拡大表示">
+  <div class="lb">
+    <div class="lb-img-wrap">
+      <img class="lb-img" id="lbImg" alt="">
+      <span class="badge" id="lbBadge"></span>
+      <button class="lb-close" id="lbClose" type="button" aria-label="閉じる">×</button>
+    </div>
+    <div class="lb-body">
+      <div class="card-meta"><span class="date" id="lbDate"></span><span class="cat-label" id="lbCat"></span></div>
+      <h3 id="lbTitle"></h3>
+      <p class="lb-note" id="lbNote"></p>
+      <div class="lb-tags" id="lbTags"></div>
+      <a class="lb-x" id="lbX" href="#" target="_blank" rel="noreferrer" style="display:none">𝕏 この作品の投稿を見る</a>
+      <div class="lb-nav">
+        <button id="lbPrev" type="button">← 前の作品</button>
+        <button id="lbNext" type="button">次の作品 →</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+/* ============================================================
+   作品データ（ここを編集すれば後からタグを付け替えられます）
+   - tags: 3〜6個。書き換えると検索・タグ絞り込みにそのまま反映されます
+   - category: "harajuku"（原宿ポップ）か "yami"（病みかわいい）
+   - date: "YYYY-MM-DD"
+   - xUrl: X投稿URL（未投稿なら "" のまま）
+   - 新作はこの配列に1ブロック追加し、画像を assets/ に置くだけです
+   ============================================================ */
+var WORKS = [
+  {
+    id: "jibun-no-sekai",
+    title: "自分の世界で生きてる☆",
+    category: "harajuku",
+    date: "2026-12-16",
+    tags: ["原宿ポップ", "手書き", "ピンク", "ツインテール", "星", "ステッカー"],
+    note: "ピンク×紫のツインテールに星ステッカーもりもり。手書きコラージュ感MAXの原宿ポップ。",
+    image: "img/001e642fc6650411.webp",
+    alt: "ピンクと紫の髪に星の髪飾りを付けた女の子の手書き風イラスト。周りに星やハートのステッカーと手書き文字が貼られている",
+    xUrl: ""
+  },
+  {
+    id: "minaideyo",
+    title: "ねえ、見ないでよ。",
+    category: "yami",
+    date: "2026-12-16",
+    tags: ["病みかわいい", "手書き", "黒リボン", "絆創膏", "うさぎ", "水彩"],
+    note: "黒リボンと絆創膏、モノクロ水彩の病みかわ。うさぎのぬいぐるみが相棒。",
+    image: "img/3057d4a8682593e6.webp",
+    alt: "大きな黒いリボンを付け、絆創膏を貼った女の子がうさぎのぬいぐるみと座るモノクロ水彩風イラスト",
+    xUrl: ""
+  },
+  {
+    id: "rainbow-wataame",
+    title: "レインボー綿あめとスケボーうさぎ",
+    category: "harajuku",
+    date: "2026-12-16",
+    tags: ["原宿ポップ", "うさぎ", "綿あめ", "スケボー", "手書き", "白背景"],
+    note: "レインボー綿あめを抱えてスケボーに乗るうさぎ。白背景のフリー素材。",
+    image: "img/597969f8220a7e19.webp",
+    alt: "レインボー綿あめとスケボーうさぎ（原宿ポップ）",
+    xUrl: "https://x.com/viva_shibuya/status/2133233376450789804"
+  },
+  {
+    id: "bansoko-usagi",
+    title: "絆創膏うさぎとハート点滴",
+    category: "yami",
+    date: "2026-12-16",
+    tags: ["病みかわいい", "うさぎ", "絆創膏", "ハート", "黒リボン", "白背景"],
+    note: "ピンクの絆創膏と黒リボンの白うさぎ、手書き感・白背景。",
+    image: "img/c3d19a4100208b45.webp",
+    alt: "絆創膏うさぎとハート点滴（病みかわいい）",
+    xUrl: ""
+  },
+  {
+    id: "sticker-girl",
+    title: "ピンク×黒ステッカーガール",
+    category: "harajuku",
+    date: "2026-12-17",
+    tags: ["原宿ポップ", "病みかわいい", "ピンク黒", "ステッカー", "手書き", "うさぎ"],
+    note: "原宿ポップと病みかわいいのあいだ。ピンク×黒のステッカーガール。",
+    image: "img/be014a6f490733a9.webp",
+    alt: "ピンク×黒ステッカーガール（原宿ポップ）",
+    xUrl: "https://x.com/viva_shibuya/status/2133235337547891172"
+  },
+  {
+    id: "hotai-kuma",
+    title: "包帯くまと涙ハートのクリスマス",
+    category: "yami",
+    date: "2026-12-17",
+    tags: ["病みかわいい", "手書き", "くま", "クリスマス", "包帯", "ピンク黒"],
+    note: "ピンク黒サンタ帽と包帯のくま、手書き感・白背景。",
+    image: "img/0f4600f7159414f9.webp",
+    alt: "包帯くまと涙ハートのクリスマス（病みかわいい）",
+    xUrl: "https://x.com/viva_shibuya/status/2133375414341156884"
+  },
+  {
+    id: "crepe-panda",
+    title: "虹色クレープと星型サングラスパンダ",
+    category: "harajuku",
+    date: "2026-12-17",
+    tags: ["原宿ポップ", "手書き", "パンダ", "クレープ", "白背景", "虹色"],
+    note: "虹色クレープを頬張る、星型サングラスのパンダ。",
+    image: "img/703b1ce6d1698cee.webp",
+    alt: "虹色クレープと星型サングラスパンダ（原宿ポップ）",
+    xUrl: "https://x.com/viva_shibuya/status/2133461365046247640"
+  },
+  {
+    id: "gantai-neko",
+    title: "眼帯黒ねこと包帯ハート風船",
+    category: "yami",
+    date: "2026-12-17",
+    tags: ["病みかわいい", "手書き", "ねこ", "眼帯", "ピンク黒", "白背景"],
+    note: "眼帯の黒ねこと、包帯を巻いたハート風船。",
+    image: "img/a2d4397cdf3b3543.webp",
+    alt: "眼帯黒ねこと包帯ハート風船（病みかわいい）",
+    xUrl: ""
+  },
+  {
+    id: "decora-neko",
+    title: "キラキライルミとデコラねこ",
+    category: "harajuku",
+    date: "2026-12-17",
+    tags: ["原宿ポップ", "手書き", "ねこ", "クリスマス", "デコラ", "白背景"],
+    note: "キラキラのイルミネーションとデコラねこ。",
+    image: "img/28a9c27d3162cda6.webp",
+    alt: "キラキライルミとデコラねこ（原宿ポップ）",
+    xUrl: ""
+  },
+  {
+    id: "namida-penguin",
+    title: "涙目ペンギンと絆創膏マフラー",
+    category: "yami",
+    date: "2026-12-18",
+    tags: ["病みかわいい", "手書き", "ペンギン", "冬", "絆創膏", "ピンク黒"],
+    note: "絆創膏のマフラーを巻いた、涙目のペンギン。ピンク×黒の病みかわいい冬イラスト。",
+    image: "img/cfcdf089f7b527a1.webp",
+    alt: "涙目ペンギンと絆創膏マフラー（病みかわいい）",
+    xUrl: ""
+  },
+  {
+    id: "purikura-decora",
+    title: "プリクラ風デコラガールと星型ヘアピン",
+    category: "harajuku",
+    date: "2026-12-18",
+    tags: ["原宿ポップ", "手書き", "デコラ", "Y2K", "白背景", "女の子"],
+    note: "平成プリクラのキラキラ落書きみたいな星とハートの散らし方を取り入れて、デコラ×Y2Kコーデにしてみました。",
+    image: "img/0f0baf22228d8d6a.webp",
+    alt: "プリクラ風デコラガールと星型ヘアピン（原宿ポップ）",
+    xUrl: ""
+  },
+  {
+    id: "jiraikei-boy",
+    title: "地雷系ボーイと包帯ハート",
+    category: "yami",
+    date: "2026-12-18",
+    tags: ["病みかわいい", "手書き", "男の子", "地雷系", "ピンク黒", "白背景"],
+    note: "地雷系ファッションの黒×ピンクの配色とレース・リボン使いを取り入れて、男の子コーデにしてみました。",
+    image: "img/38cd18b7fd260c61.webp",
+    alt: "地雷系ボーイと包帯ハート（病みかわいい）",
+    xUrl: "https://x.com/viva_shibuya/status/2133728826542920135"
+  },
+  {
+    id: "christmas-street",
+    title: "クリスマスストリートガールと推し活バッグ",
+    category: "harajuku",
+    date: "2026-12-18",
+    tags: ["原宿ポップ", "手書き", "女の子", "クリスマス", "ストリート系", "白背景"],
+    note: "サンタコート風の赤×白ファーを原宿ストリートにアレンジして、推し活バッグと韓国系メイクを取り入れてみました。",
+    image: "img/8a5426185b8d9480.webp",
+    alt: "クリスマスストリートガールと推し活バッグ（原宿ポップ）",
+    xUrl: ""
+  },
+  {
+    id: "jiraikei-girl",
+    title: "地雷系ガールとうさぎぬいぐるみ",
+    category: "yami",
+    date: "2026-12-18",
+    tags: ["病みかわいい", "手書き", "女の子", "地雷系", "うさぎ", "白背景"],
+    note: "黒×ピンクの地雷系コーデで、うさぎのぬいぐるみを抱えた女の子。白背景の手書き風イラスト。",
+    image: "img/a6205542cc0d8a08.webp",
+    alt: "地雷系ガールとうさぎぬいぐるみ（病みかわいい）",
+    xUrl: "https://x.com/viva_shibuya/status/2133780372509093898"
+  },
+  {
+    id: "purple-gothloli",
+    title: "紫ゴスロリガールとコウモリぬいぐるみ",
+    category: "yami",
+    date: "2026-12-18",
+    tags: ["病みかわいい", "手書き", "女の子", "ゴスロリ", "白背景", "紫黒"],
+    note: "ゴスロリの黒×紫レースと編み上げを取り入れて、病みかわいいコーデにしてみました。",
+    image: "img/d87c8cf446a44e14.webp",
+    alt: "紫ゴスロリガールとコウモリぬいぐるみ（病みかわいい）",
+    xUrl: ""
+  },
+  {
+    id: "cyber-y2k",
+    title: "サイバーY2Kガールと星型ヘッドホン",
+    category: "harajuku",
+    date: "2026-12-18",
+    tags: ["原宿ポップ", "手書き", "女の子", "Y2K", "サイバー系", "白背景"],
+    note: "平成レトロなガラケーやカセットのキラキラ感と、サイバー系アクセのシルバーを取り入れて、ミント×ピンクのY2Kコーデにしてみました。",
+    image: "img/d4ac2efb477acbf5.webp",
+    alt: "サイバーY2Kガールと星型ヘッドホン（原宿ポップ）",
+    xUrl: "https://x.com/viva_shibuya/status/2133888535132594547"
+  },
+  {
+    id: "tenshi-kaiwai",
+    title: "天使界隈ガールと水色ハートバッグ",
+    category: "yami",
+    date: "2026-12-18",
+    tags: ["病みかわいい", "手書き", "女の子", "天使界隈", "白背景", "水色白"],
+    note: "天使界隈の水色×白と羽モチーフ、推し活ハートバッグの缶バッジ盛りを取り入れて、病みかわいいコーデにしてみました。",
+    image: "img/792804d59199dbbf.webp",
+    alt: "天使界隈ガールと水色ハートバッグ（病みかわいい）",
+    xUrl: ""
+  },
+  {
+    id: "check-muffler-boy",
+    title: "チェックマフラーとレトロゲームボーイ",
+    category: "harajuku",
+    date: "2026-12-18",
+    tags: ["原宿ポップ", "手書き", "男の子", "ストリート系", "白背景", "冬"],
+    note: "平成レトロな携帯ゲーム機の懐かしさと、赤チェック×チェーンのストリートコーデを取り入れて、冬の原宿ポップにしてみました。",
+    image: "img/083b18d2b2893416.webp",
+    alt: "チェックマフラーとレトロゲームボーイ（原宿ポップ）",
+    xUrl: ""
+  },
+  {
+    id: "ryousangata-girl",
+    title: "赤黒チェック量産型ガールと絆創膏ハート",
+    category: "yami",
+    date: "2026-12-19",
+    tags: ["病みかわいい", "手書き", "女の子", "量産型", "白背景", "赤黒"],
+    note: "量産型のツインテール×大きなリボンと、赤黒チェック×黒レースの組み合わせを取り入れて、病みかわいいコーデにしてみました。",
+    image: "img/61a4964d51f6e964.webp",
+    alt: "赤黒チェック量産型ガールと絆創膏ハート（病みかわいい）",
+    xUrl: ""
+  },
+  {
+    id: "ichigo-lolita",
+    title: "いちごショートケーキ風ロリータガールとチェリー",
+    category: "harajuku",
+    date: "2026-12-19",
+    tags: ["原宿ポップ", "手書き", "女の子", "ロリータ", "白背景", "いちご"],
+    note: "コンビニスイーツのパッケージっぽい赤×ピンク×クリームの色味と、いちごショートケーキの断面みたいな層フリルを取り入れて、甘ロリコーデにしてみました。",
+    image: "img/54eb1a6007adcfc2.webp",
+    alt: "いちごショートケーキ風ロリータガールとチェリー（原宿ポップ）",
+    xUrl: ""
+  },
+  {
+    id: "subculture-parka",
+    title: "サブカルグレーパーカーガールと絆創膏ハートバッグ",
+    category: "yami",
+    date: "2026-12-19",
+    tags: ["病みかわいい", "手書き", "女の子", "サブカル系", "白背景", "グレーピンク"],
+    note: "サブカル系のグレー×ピンクとオーバーサイズパーカー、韓国系メイクの涙袋チークを取り入れて、病みかわいいコーデにしてみました。",
+    image: "img/2aec75ab1e40c530.webp",
+    alt: "サブカルグレーパーカーガールと絆創膏ハートバッグ（病みかわいい）",
+    xUrl: "https://x.com/viva_shibuya/status/2134091800390582639"
+  },
+  {
+    id: "seifuku-arrange",
+    title: "制服アレンジガールとハートローファー",
+    category: "harajuku",
+    date: "2026-12-19",
+    tags: ["原宿ポップ", "手書き", "女の子", "制服アレンジ", "白背景", "デコラ"],
+    note: "制服アレンジのセーラー×チェックプリーツに、韓国系メイクのツヤチークとデコラのヘアピン盛りを取り入れて、原宿ポップコーデにしてみました。",
+    image: "img/6c4ca192d2e45674.webp",
+    alt: "制服アレンジガールとハートローファー（原宿ポップ）",
+    xUrl: ""
+  },
+  {
+    id: "wa-loli-higanbana",
+    title: "黒レース和ロリガールと彼岸花",
+    category: "yami",
+    date: "2026-12-19",
+    tags: ["病みかわいい", "手書き", "女の子", "和ロリ", "白背景", "黒赤"],
+    note: "和ロリの着物袖×レースと帯風コルセットに、彼岸花の赤と絆創膏ハートを取り入れて、病みかわいいコーデにしてみました。",
+    image: "img/5f586acc612e630a.webp",
+    alt: "黒レース和ロリガールと彼岸花（病みかわいい）",
+    xUrl: ""
+  },
+  {
+    id: "balletcore-y2k",
+    title: "バレエコアY2Kガールとリボンシューズ",
+    category: "harajuku",
+    date: "2026-12-19",
+    tags: ["原宿ポップ", "手書き", "女の子", "Y2K", "白背景", "バレエコア"],
+    note: "バレエコアのリボンとチュールに、Y2Kのシルバーアクセとハートバッグを取り入れて、原宿ポップコーデにしてみました。",
+    image: "img/f6e33b51fa3d8f0d.webp",
+    alt: "バレエコアY2Kガールとリボンシューズ（原宿ポップ）",
+    xUrl: "https://x.com/viva_shibuya/status/2134209601046462650"
+  }
+];
+
+var CATEGORY_LABEL = { harajuku: "原宿ポップ", yami: "病みかわいい" };
+var state = { query: "", category: "all", tags: [], sort: "new", tagsOpen: false };
+var visibleWorks = [];
+var lbIndex = -1;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function dateLabel(iso){ return iso.replace(/-/g, "."); }
+
+function matchesQuery(work, query){
+  var terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!terms.length) return true;
+  var haystack = [
+    work.title, CATEGORY_LABEL[work.category], work.category, work.note,
+    work.tags.join(" "),
+    work.tags.map(function(t){ return "#" + t; }).join(" "),
+    work.date, dateLabel(work.date), work.date.replace(/-/g, "/")
+  ].join(" ").toLowerCase();
+  return terms.every(function(term){
+    return haystack.indexOf(term.replace(/^#+/, "")) !== -1;
+  });
+}
+
+function sortedWorks(){
+  var list = WORKS.slice();
+  list.sort(function(a, b){
+    var d = a.date < b.date ? -1 : (a.date > b.date ? 1 : 0);
+    if (d === 0) d = WORKS.indexOf(a) - WORKS.indexOf(b);
+    return state.sort === "new" ? -d : d;
+  });
+  return list;
+}
+
+function renderHero(){
+  var featured = [WORKS[0], WORKS[1]];
+  $("heroPair").innerHTML = featured.map(function(w){
+    var isPop = w.category === "harajuku";
+    return '<button type="button" class="hero-card ' + (isPop ? "pop" : "yami") + '" data-open="' + w.id + '" aria-label="' + esc(w.title) + 'を大きく見る">'
+      + '<span class="badge' + (isPop ? "" : " yami") + '">' + (isPop ? "★ 原宿ポップ" : "♥ 病みかわいい") + '</span>'
+      + '<img src="' + w.image + '" alt="' + esc(w.alt) + '">'
+      + '<span class="cap">' + esc(w.title) + '</span></button>';
+  }).join("");
+}
+
+function renderTagCloud(){
+  var counts = {};
+  WORKS.forEach(function(w){
+    w.tags.forEach(function(t){ counts[t] = (counts[t] || 0) + 1; });
+  });
+  var tags = Object.keys(counts).sort(function(a, b){
+    return counts[b] - counts[a] || a.localeCompare(b, "ja");
+  });
+  var toggle = $("tagToggle"), panel = $("tagPanel"), selected = $("tagSelected");
+  toggle.setAttribute("aria-expanded", state.tagsOpen ? "true" : "false");
+  panel.hidden = !state.tagsOpen;
+  panel.className = "tag-panel" + (state.tagsOpen ? " open" : "");
+  selected.textContent = state.tags.length;
+  selected.className = "tag-selected" + (state.tags.length ? " show" : "");
+  $("tagCloud").innerHTML = tags.map(function(tag){
+    var active = state.tags.indexOf(tag) !== -1;
+    return '<button type="button" class="tag-chip" data-tag="' + esc(tag) + '" aria-pressed="' + active + '">'
+      + '#' + esc(tag) + '<span class="count">' + counts[tag] + '</span></button>';
+  }).join("");
+}
+
+function renderCounts(){
+  $("countAll").textContent = WORKS.length;
+  $("countHarajuku").textContent = WORKS.filter(function(w){ return w.category === "harajuku"; }).length;
+  $("countYami").textContent = WORKS.filter(function(w){ return w.category === "yami"; }).length;
+  document.querySelectorAll(".cat-btn").forEach(function(btn){
+    btn.setAttribute("aria-pressed", btn.getAttribute("data-cat") === state.category ? "true" : "false");
+  });
+}
+
+function renderGrid(){
+  visibleWorks = sortedWorks().filter(function(w){
+    return (state.category === "all" || w.category === state.category)
+      && state.tags.every(function(t){ return w.tags.indexOf(t) !== -1; })
+      && matchesQuery(w, state.query);
+  });
+
+  $("grid").innerHTML = visibleWorks.map(function(w){
+    var isPop = w.category === "harajuku";
+    var xLink = w.xUrl
+      ? '<a class="x-link" href="' + esc(w.xUrl) + '" target="_blank" rel="noreferrer" aria-label="「' + esc(w.title) + '」のX投稿を開く"><span class="xmark" aria-hidden="true">𝕏</span>Xの投稿を見る</a>'
+      : "";
+    return '<article class="card ' + (isPop ? "pop" : "yami") + '">'
+      + '<button type="button" class="card-img" data-open="' + w.id + '" aria-label="' + esc(w.title) + 'を大きく見る">'
+      + '<span class="badge' + (isPop ? "" : " yami") + '">' + (isPop ? "★ 原宿ポップ" : "♥ 病みかわいい") + '</span>'
+      + '<img src="' + w.image + '" alt="' + esc(w.alt) + '" loading="lazy"></button>'
+      + '<div class="card-body">'
+      + '<div class="card-meta"><span class="date">' + dateLabel(w.date) + '</span>'
+      + '<span class="cat-label' + (isPop ? "" : " yami") + '">' + CATEGORY_LABEL[w.category] + '</span></div>'
+      + '<h3>' + esc(w.title) + '</h3>'
+      + xLink
+      + '</div></article>';
+  }).join("");
+
+  $("empty").className = "empty" + (visibleWorks.length ? "" : " show");
+
+  var filtering = state.query.trim() !== "" || state.tags.length > 0 || state.category !== "all";
+  $("resultCount").textContent = visibleWorks.length + "作品";
+  var parts = [];
+  if (state.category !== "all") parts.push(CATEGORY_LABEL[state.category]);
+  if (state.tags.length) parts.push(state.tags.map(function(t){ return "#" + t; }).join(" "));
+  if (state.query.trim()) parts.push("「" + state.query.trim() + "」");
+  $("resultSub").textContent = filtering ? parts.join(" ・ ") + " で絞り込み中" : "全" + WORKS.length + "作品から表示中";
+  $("clearAll").className = "clear-btn" + (filtering ? " show" : "");
+  $("searchClear").className = "search-clear" + (state.query ? " show" : "");
+}
+
+function renderAll(){
+  renderCounts();
+  renderTagCloud();
+  renderGrid();
+}
+
+function toggleTag(tag){
+  var i = state.tags.indexOf(tag);
+  if (i === -1) state.tags.push(tag); else state.tags.splice(i, 1);
+  renderAll();
+}
+
+/* ---------- lightbox ---------- */
+function openLightbox(id){
+  var list = visibleWorks.length ? visibleWorks : sortedWorks();
+  var idx = -1;
+  list.forEach(function(w, i){ if (w.id === id) idx = i; });
+  if (idx === -1){
+    /* 絞り込み外の作品（ヒーロー等）は絞り込みを解除して開く */
+    state.query = ""; state.category = "all"; state.tags = [];
+    $("search").value = "";
+    renderAll();
+    list = visibleWorks;
+    list.forEach(function(w, i){ if (w.id === id) idx = i; });
+  }
+  if (idx === -1) return;
+  lbIndex = idx;
+  showLightbox();
+  var dlg = $("lightbox");
+  if (!dlg.open) dlg.showModal();
+}
+
+function showLightbox(){
+  var w = visibleWorks[lbIndex];
+  if (!w) return;
+  var isPop = w.category === "harajuku";
+  $("lbImg").src = w.image;
+  $("lbImg").alt = w.alt;
+  var badge = $("lbBadge");
+  badge.textContent = isPop ? "★ 原宿ポップ" : "♥ 病みかわいい";
+  badge.className = "badge" + (isPop ? "" : " yami");
+  $("lbDate").textContent = dateLabel(w.date);
+  var cat = $("lbCat");
+  cat.textContent = CATEGORY_LABEL[w.category];
+  cat.className = "cat-label" + (isPop ? "" : " yami");
+  $("lbTitle").textContent = w.title;
+  $("lbNote").textContent = w.note || "";
+  $("lbNote").style.display = w.note ? "" : "none";
+  $("lbTags").innerHTML = w.tags.map(function(tag){
+    var active = state.tags.indexOf(tag) !== -1;
+    return '<button type="button" class="mini-tag" data-lb-tag="' + esc(tag) + '" aria-pressed="' + active + '">#' + esc(tag) + '</button>';
+  }).join("");
+  var x = $("lbX");
+  if (w.xUrl){ x.href = w.xUrl; x.style.display = "flex"; }
+  else { x.style.display = "none"; }
+  $("lbPrev").disabled = lbIndex <= 0;
+  $("lbNext").disabled = lbIndex >= visibleWorks.length - 1;
+  document.querySelector(".lb").scrollTop = 0;
+}
+
+/* ---------- events ---------- */
+$("search").addEventListener("input", function(e){
+  state.query = e.target.value;
+  renderGrid();
+});
+$("searchClear").addEventListener("click", function(){
+  state.query = ""; $("search").value = ""; renderGrid(); $("search").focus();
+});
+document.querySelectorAll(".cat-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    state.category = btn.getAttribute("data-cat");
+    renderAll();
+  });
+});
+$("tagToggle").addEventListener("click", function(){
+  state.tagsOpen = !state.tagsOpen;
+  renderTagCloud();
+});
+$("sort").addEventListener("change", function(e){
+  state.sort = e.target.value;
+  renderGrid();
+});
+$("clearAll").addEventListener("click", function(){
+  state.query = ""; state.category = "all"; state.tags = [];
+  $("search").value = "";
+  renderAll();
+});
+document.addEventListener("click", function(e){
+  var tagBtn = e.target.closest("[data-tag]");
+  if (tagBtn){ toggleTag(tagBtn.getAttribute("data-tag")); return; }
+  var lbTag = e.target.closest("[data-lb-tag]");
+  if (lbTag){
+    state.tagsOpen = true;
+    toggleTag(lbTag.getAttribute("data-lb-tag"));
+    var dlg = $("lightbox");
+    if (dlg.open) dlg.close();
+    document.querySelector(".controls").scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+  var opener = e.target.closest("[data-open]");
+  if (opener) openLightbox(opener.getAttribute("data-open"));
+});
+$("lbClose").addEventListener("click", function(){ $("lightbox").close(); });
+$("lbPrev").addEventListener("click", function(){ if (lbIndex > 0){ lbIndex--; showLightbox(); } });
+$("lbNext").addEventListener("click", function(){ if (lbIndex < visibleWorks.length - 1){ lbIndex++; showLightbox(); } });
+$("lightbox").addEventListener("click", function(e){
+  if (e.target === this) this.close();
+});
+document.addEventListener("keydown", function(e){
+  if (!$("lightbox").open) return;
+  if (e.key === "ArrowLeft" && lbIndex > 0){ lbIndex--; showLightbox(); }
+  if (e.key === "ArrowRight" && lbIndex < visibleWorks.length - 1){ lbIndex++; showLightbox(); }
+});
+
+renderHero();
+renderAll();
+</script>
+</body>
+</html>
