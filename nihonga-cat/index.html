@@ -165,11 +165,11 @@
 </header>
 
 <main class="wrap">
-  <section class="controls" id="controls" aria-label="作品の絞り込みと壁紙サイズ">
+  <section class="controls collapsed" id="controls" aria-label="作品の絞り込みと壁紙サイズ">
     <div class="controls-head">
       <span class="controls-title">検索・サイズ指定</span>
-      <span class="controls-summary" id="controlsSummary" hidden></span>
-      <button class="toggle-btn" id="toggleControls" type="button" aria-expanded="true" aria-controls="controlsBody">− 最小化</button>
+      <span class="controls-summary" id="controlsSummary"></span>
+      <button class="toggle-btn" id="toggleControls" type="button" aria-expanded="false" aria-controls="controlsBody">＋ 開く</button>
     </div>
     <div class="controls-body" id="controlsBody">
     <div class="row" role="group" aria-label="季節で探す">
@@ -267,6 +267,9 @@
 
 <script>
 var WORKS = [
+  { id:"habotan", title:"葉牡丹とグレーの猫", season:"winter", seasonLabel:"冬",
+    img:"img/habotan-grey-20261221.webp", cat:"グレーの猫", tags:["葉牡丹","グレーの猫","雪","金雲","覗く","冬"],
+    fx:72, fy:52, alt:"葉牡丹の陰から顔と前足だけ出して覗くグレーの猫の日本画" },
   { id:"senryo", title:"千両とサビ猫", season:"winter", seasonLabel:"冬",
     img:"img/senryo-sabi-20261221.webp", cat:"サビ猫", tags:["千両","サビ猫","赤い実","雪","ジャンプ","屏風"],
     fx:45, fy:55, alt:"雪の千両の赤い実へ横向きに跳ぶサビ猫の屏風風日本画" },
