@@ -3,289 +3,185 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
-<title>かわいいイラストギャラリー｜青いオーバーオールの白猫</title>
-<meta name="description" content="X @illust20261224 の公開ギャラリー。青いオーバーオールの丸い白猫を中心に、季節のかわいいイラストを毎日投稿しています。AIで作成しました。フリー素材です。" />
+<title>かわいいイラストギャラリー｜レトロアニマル4キャラ</title>
+<meta name="description" content="X @illust20261224 の公開ギャラリー。昭和レトロなキリン・子ブタ・羊・子グマのかわいいイラストを毎日投稿しています。フリー素材です。#AIイラスト" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --ink:#26304a; --ink-soft:#5d6b8c;
-    --cyan:#22b8e6; --cyan-deep:#0e7fb8; --pink:#ff6fa5; --violet:#8b7cf0;
-    --glass:rgba(255,255,255,.58); --glass-strong:rgba(255,255,255,.78);
-    --glass-line:rgba(255,255,255,.85); --line:rgba(120,150,210,.35);
-    --chip:rgba(255,255,255,.55);
-    --shadow:0 18px 40px rgba(90,120,220,.22),0 4px 14px rgba(255,111,165,.12);
-    --glow-c:0 0 18px rgba(34,184,230,.45); --glow-p:0 0 18px rgba(255,111,165,.45);
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --ink:#eef2ff; --ink-soft:#aebadd;
-      --cyan:#4fd2f7; --cyan-deep:#8fdcff; --pink:#ff8fbc; --violet:#b3a6ff;
-      --glass:rgba(32,40,68,.52); --glass-strong:rgba(40,50,84,.72);
-      --glass-line:rgba(160,190,255,.35); --line:rgba(140,170,240,.32);
-      --chip:rgba(48,60,98,.55);
-      --shadow:0 18px 44px rgba(0,0,0,.45),0 0 24px rgba(79,210,247,.14);
-    }
+    --cream:#fff6e3; --paper:#fffdf6; --ink:#4a3428; --ink2:#8a6f5c;
+    --pink:#f28bab; --pink-deep:#d95d84; --sky:#7ec8e3; --sky-deep:#3d8fb5;
+    --yellow:#f6c945; --red:#e4573d; --green:#8fbf6f; --line:#ecd9b8;
+    --shadow:0 6px 0 rgba(217,180,120,.35),0 14px 28px rgba(150,100,50,.14);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
     margin:0;color:var(--ink);min-height:100vh;overflow-x:hidden;
     font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;
-    background:
-      radial-gradient(900px 520px at 12% -6%, rgba(120,220,255,.55), transparent 60%),
-      radial-gradient(820px 520px at 92% 4%, rgba(255,170,210,.50), transparent 60%),
-      radial-gradient(760px 620px at 50% 108%, rgba(170,160,255,.42), transparent 62%),
-      linear-gradient(165deg,#eaf6ff 0%,#f3efff 46%,#ffeef6 100%);
-    background-attachment:fixed;
+    background-color:var(--cream);
+    background-image:
+      radial-gradient(circle,rgba(242,139,171,.20) 5px,transparent 6px),
+      radial-gradient(circle,rgba(126,200,227,.20) 5px,transparent 6px),
+      radial-gradient(circle,rgba(246,201,69,.22) 4px,transparent 5px);
+    background-size:110px 110px,150px 150px,90px 90px;
+    background-position:0 0,55px 70px,30px 40px;
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
   }
-  @media (prefers-color-scheme: dark){
-    body{background:
-      radial-gradient(900px 520px at 12% -6%, rgba(30,130,190,.45), transparent 60%),
-      radial-gradient(820px 520px at 92% 4%, rgba(190,70,140,.38), transparent 60%),
-      radial-gradient(760px 620px at 50% 108%, rgba(90,70,200,.40), transparent 62%),
-      linear-gradient(165deg,#0b1226 0%,#141233 52%,#1d1030 100%);
-      background-attachment:fixed;}
-  }
-  /* starfield / sparkle layer */
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-    background-image:
-      radial-gradient(circle,rgba(255,255,255,.95) 1.1px,transparent 1.6px),
-      radial-gradient(circle,rgba(140,220,255,.8) 1px,transparent 1.5px),
-      radial-gradient(circle,rgba(255,180,220,.8) 1px,transparent 1.5px);
-    background-size:150px 150px,230px 230px,310px 310px;
-    background-position:12px 30px,80px 120px,190px 60px;opacity:.55;
-  }
-  header,main,footer,.toolbar{position:relative;z-index:1}
-  a{color:var(--cyan-deep)}
-  button,input{font:inherit}
-  button{min-height:36px;cursor:pointer}
+  a{color:var(--pink-deep)}
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer}
   .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
-  .glass{
-    background:var(--glass);border:1px solid var(--glass-line);border-radius:24px;
-    backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
-    box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.7);
-  }
 
   /* ---------- hero ---------- */
-  .hero{display:grid;grid-template-columns:1.12fr .88fr;gap:30px;align-items:center;padding:52px 18px 34px}
+  .hero{padding:44px 18px 30px;text-align:center;position:relative}
+  .hero .kicker{
+    display:inline-block;background:var(--red);color:#fff8ec;font-weight:800;font-size:13px;
+    letter-spacing:.22em;padding:6px 18px 6px 20px;border-radius:999px;transform:rotate(-1.5deg);
+    box-shadow:0 3px 0 rgba(160,50,30,.45);margin-bottom:16px;
+  }
   .hero h1{
-    font-family:"Zen Maru Gothic",sans-serif;font-weight:900;
-    font-size:clamp(32px,5.6vw,56px);line-height:1.22;margin:0 0 14px;letter-spacing:.01em;
+    font-family:"Zen Maru Gothic",sans-serif;font-weight:900;margin:0 0 12px;
+    font-size:clamp(34px,6.4vw,60px);line-height:1.25;letter-spacing:.04em;
+    text-shadow:3px 3px 0 rgba(246,201,69,.55);
   }
-  .hero h1 .blue{
-    background:linear-gradient(92deg,var(--cyan),var(--violet));
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 0 12px rgba(34,184,230,.35));
+  .hero h1 .pink{color:var(--pink-deep)}
+  .hero h1 .sky{color:var(--sky-deep)}
+  .hero p.lead{margin:0 auto 20px;font-size:15.5px;line-height:1.95;color:var(--ink2);max-width:36em;font-weight:500}
+  .chars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:820px;margin:6px auto 22px}
+  .char-card{
+    background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:8px 8px 10px;
+    box-shadow:var(--shadow);position:relative;
   }
-  .hero h1 .pink{
-    background:linear-gradient(92deg,var(--pink),#ffb36b);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 0 12px rgba(255,111,165,.35));
+  .char-card:nth-child(1){transform:rotate(-1.6deg)} .char-card:nth-child(2){transform:rotate(1.2deg)}
+  .char-card:nth-child(3){transform:rotate(-1deg)} .char-card:nth-child(4){transform:rotate(1.6deg)}
+  .char-card::before{
+    content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(-2deg);
+    width:56px;height:16px;background:rgba(246,201,69,.65);border-left:1px dashed rgba(160,110,30,.4);
+    border-right:1px dashed rgba(160,110,30,.4);border-radius:2px;z-index:2;
   }
-  .hero p.lead{margin:0 0 20px;font-size:16px;line-height:1.9;color:var(--ink-soft);max-width:34em}
-  .badges{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 22px}
+  .char-card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:12px;background:#fff}
+  .char-card figcaption{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:15px;margin-top:8px}
+  .char-card small{display:block;color:var(--ink2);font-size:11.5px;font-weight:700;margin-top:2px}
+  .badges{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:0 0 20px}
   .badge{
-    display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:999px;
-    font-size:13.5px;font-weight:700;color:var(--cyan-deep);
-    background:var(--glass);border:1px solid rgba(34,184,230,.55);
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    box-shadow:var(--glow-c),inset 0 1px 0 rgba(255,255,255,.8);
+    display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;
+    font-size:13.5px;font-weight:800;background:var(--paper);border:2px dashed var(--pink);color:var(--pink-deep);
   }
-  .badge.pink{color:var(--pink);border-color:rgba(255,111,165,.6);box-shadow:var(--glow-p),inset 0 1px 0 rgba(255,255,255,.8)}
-  .links{display:flex;flex-wrap:wrap;gap:11px}
+  .badge.sky{border-color:var(--sky);color:var(--sky-deep)}
+  .links{display:flex;flex-wrap:wrap;gap:11px;justify-content:center}
   .btn{
-    display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:11px 20px;
-    border-radius:999px;font-weight:700;font-size:14.5px;text-decoration:none;
-    transition:transform .18s ease,box-shadow .18s ease;
+    display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:11px 22px;border-radius:999px;
+    font-weight:800;font-size:14.5px;text-decoration:none;transition:transform .15s ease;
   }
-  .btn.x{
-    background:linear-gradient(94deg,#232a3d,#3a2b52);color:#fff;border:1px solid rgba(255,255,255,.35);
-    box-shadow:0 10px 26px rgba(40,40,90,.35),var(--glow-c);
-  }
-  .btn.sister{
-    background:var(--glass-strong);color:var(--ink);border:1px solid rgba(255,111,165,.55);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--glow-p);
-  }
+  .btn.x{background:var(--ink);color:#fff8ec;box-shadow:0 4px 0 rgba(74,52,40,.4)}
+  .btn.sister{background:var(--paper);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 rgba(217,180,120,.5)}
   .btn:hover{transform:translateY(-2px)}
-  .hero-fig{margin:0;position:relative;animation:floaty 6s ease-in-out infinite}
-  .hero-fig::before{
-    content:"";position:absolute;inset:-26px;border-radius:50%;z-index:-1;
-    background:radial-gradient(circle,rgba(120,220,255,.5),rgba(255,170,220,.28) 55%,transparent 72%);
-    filter:blur(14px);
-  }
-  .hero-fig img{
-    width:100%;height:auto;display:block;border-radius:28px;background:#fff;
-    border:1px solid var(--glass-line);
-    box-shadow:0 26px 54px rgba(90,120,220,.32),0 0 0 6px rgba(255,255,255,.35),var(--glow-c);
-  }
-  .hero-fig figcaption{margin-top:16px;text-align:center;font-size:13.5px;color:var(--ink-soft);font-weight:700}
-  .tape{display:none}
-  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-11px) rotate(.6deg)}}
 
-  /* ---------- search & tags ---------- */
-  .toolbar{position:sticky;top:10px;z-index:20;padding:0}
-  .toolbar .wrap{
-    background:var(--glass);border:1px solid var(--glass-line);border-radius:24px;
-    backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);
-    box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.7);
-    padding-top:12px;padding-bottom:12px;
+  /* ---------- controls (nihonga gallery UX) ---------- */
+  .controls{
+    position:sticky;top:8px;z-index:20;background:rgba(255,253,246,.96);
+    border:2px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:.55rem .9rem .8rem;
   }
-  .search-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-  .search-box{position:relative;flex:1 1 260px}
-  .search-box svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--cyan-deep)}
-  .search-box input{
-    width:100%;min-height:50px;padding:12px 44px 12px 44px;border-radius:999px;
-    border:1.5px solid rgba(34,184,230,.5);background:var(--glass-strong);color:var(--ink);
-    font-size:15.5px;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
-  }
-  .search-box input:focus{border-color:var(--cyan);box-shadow:var(--glow-c)}
-  .search-box input::placeholder{color:var(--ink-soft)}
-  .clear-btn{
-    position:absolute;right:7px;top:50%;transform:translateY(-50%);
-    width:36px;height:36px;border:none;border-radius:50%;background:var(--chip);
-    color:var(--ink-soft);font-size:16px;line-height:1;display:none;
-  }
-  .count{font-size:14px;color:var(--ink-soft);font-weight:700;white-space:nowrap}
-  .count b{color:var(--cyan-deep);font-size:18px;text-shadow:0 0 10px rgba(34,184,230,.5)}
-  .tag-toggle{
-    display:inline-flex;align-items:center;gap:6px;min-height:50px;padding:11px 18px;
-    border-radius:999px;border:1.5px solid rgba(255,111,165,.55);
-    background:var(--glass-strong);color:var(--pink);font-weight:700;font-size:14.5px;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.8);transition:all .15s ease;white-space:nowrap;
-  }
-  .tag-toggle:hover{box-shadow:var(--glow-p)}
-  .tag-toggle .chev{transition:transform .2s ease;font-size:12px}
-  .tag-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
-  .tag-toggle.active{
-    background:linear-gradient(94deg,var(--pink),var(--violet));color:#fff;border-color:transparent;
-    box-shadow:var(--glow-p);
-  }
-  .tag-row{display:none;flex-wrap:wrap;gap:7px;margin-top:13px}
-  .tag-row.open{display:flex}
-  .tag-chip{
-    border:1px solid var(--line);background:var(--chip);color:var(--ink);
-    border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:700;
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    transition:all .15s ease;
-  }
-  .tag-chip .n{font-weight:500;color:var(--ink-soft);font-size:12px;margin-left:4px}
-  .tag-chip:hover{border-color:var(--cyan);box-shadow:var(--glow-c);transform:translateY(-1px)}
-  .tag-chip.on{
-    background:linear-gradient(94deg,var(--cyan),var(--violet));border-color:transparent;color:#fff;
-    box-shadow:var(--glow-c);
-  }
+  .controls-head{display:flex;align-items:center;gap:.6rem;min-height:2.2rem}
+  .controls-title{font-size:.8rem;font-weight:800;letter-spacing:.18em;color:var(--ink2);white-space:nowrap}
+  .controls-summary{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.85rem;color:var(--ink2);font-weight:700}
+  .toggle-btn{margin-left:auto;flex:none;border:2px solid var(--pink);background:#fff;border-radius:999px;padding:.3rem .9rem;min-height:2.2rem;font-weight:800;font-size:.85rem;color:var(--pink-deep)}
+  .controls.collapsed{padding-bottom:.55rem}
+  .controls.collapsed .controls-body{display:none}
+  .row{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+  .controls-body .row:first-child{margin-top:.35rem}
+  .row + .row{margin-top:.55rem;padding-top:.55rem;border-top:2px dashed var(--line)}
+  .label{font-size:.8rem;font-weight:800;letter-spacing:.18em;color:var(--ink2);margin-right:.15rem}
+  .char-btn{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.34rem .95rem;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:.95rem;transition:all .15s}
+  .char-btn small{font-size:.72rem;color:var(--ink2);margin-left:.35rem;font-weight:700}
+  .char-btn[aria-pressed="true"]{color:#fff;border-color:transparent}
+  .char-btn[aria-pressed="true"] small{color:rgba(255,255,255,.85)}
+  .char-btn[data-char="all"][aria-pressed="true"]{background:var(--ink)}
+  .char-btn[data-char="キリン"][aria-pressed="true"]{background:#d9a514}
+  .char-btn[data-char="子ブタ"][aria-pressed="true"]{background:var(--pink-deep)}
+  .char-btn[data-char="羊"][aria-pressed="true"]{background:var(--sky-deep)}
+  .char-btn[data-char="子グマ"][aria-pressed="true"]{background:#a06a3b}
+  .char-btn[data-char="白猫"][aria-pressed="true"]{background:var(--green)}
+  .search{flex:1 1 200px;position:relative}
+  .search input{width:100%;border:2px solid var(--line);border-radius:999px;background:#fff;padding:.5rem 2.4rem .5rem 2.4rem;min-height:2.5rem}
+  .search input:focus{outline:none;border-color:var(--pink)}
+  .search svg{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);width:1rem;height:1rem;stroke:var(--ink2)}
+  .clear-btn{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:none;border-radius:50%;background:var(--cream);color:var(--ink2);font-size:15px;line-height:1;display:none}
+  .count{font-size:14px;color:var(--ink2);font-weight:800;white-space:nowrap}
+  .count b{color:var(--pink-deep);font-size:18px}
+  .tag-row{display:flex;flex-wrap:wrap;gap:7px}
+  .tag-chip{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:800;transition:all .15s}
+  .tag-chip .n{font-weight:600;color:var(--ink2);font-size:11.5px;margin-left:4px}
+  .tag-chip:hover{border-color:var(--pink);transform:translateY(-1px)}
+  .tag-chip.on{background:var(--pink-deep);border-color:transparent;color:#fff}
   .tag-chip.on .n{color:rgba(255,255,255,.85)}
 
   /* ---------- grid ---------- */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(242px,1fr));gap:24px;padding:32px 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(242px,1fr));gap:24px;padding:34px 0 12px}
   .card{
-    background:var(--glass);border:1px solid var(--glass-line);border-radius:26px;overflow:hidden;
-    backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
-    box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.75);
-    display:flex;flex-direction:column;
-    transition:transform .22s ease,box-shadow .22s ease;
+    background:var(--paper);border:2px solid var(--line);border-radius:20px;overflow:hidden;
+    box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative;
+    transition:transform .2s ease;
   }
-  .card:hover{
-    transform:translateY(-7px) scale(1.015);
-    box-shadow:0 28px 56px rgba(90,120,220,.34),var(--glow-c),var(--glow-p);
-  }
+  .card:nth-child(odd){transform:rotate(-.5deg)} .card:nth-child(even){transform:rotate(.5deg)}
+  .card:hover{transform:rotate(0) translateY(-5px)}
   .card .ph{border:none;padding:12px 12px 0;background:transparent;display:block;width:100%;cursor:zoom-in;min-height:0}
-  .card .ph img{
-    width:100%;aspect-ratio:4/5;object-fit:contain;display:block;background:#fff;border-radius:18px;
-    box-shadow:inset 0 0 0 1px rgba(120,150,210,.18);
-  }
-  .card .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-  .card .date{font-size:12.5px;font-weight:700;color:var(--cyan-deep);letter-spacing:.08em}
-  .card h2{font-family:"Zen Maru Gothic",sans-serif;font-size:17.5px;margin:0;line-height:1.45}
+  .card .ph img{width:100%;aspect-ratio:4/5;object-fit:contain;display:block;background:#fff;border-radius:14px;border:1px solid var(--line)}
+  .card .body{padding:13px 18px 17px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .card .date{font-size:12px;font-weight:800;color:var(--sky-deep);letter-spacing:.08em}
+  .card h2{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:17px;margin:0;line-height:1.45}
   .card .foot{margin-top:auto;padding-top:9px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .card .foot a,.card .foot span.soon{
-    display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:8px 14px;
-    border-radius:999px;font-size:13px;font-weight:700;text-decoration:none;transition:all .15s ease;
-  }
-  .card .foot a.xpost{background:linear-gradient(94deg,#232a3d,#3a2b52);color:#fff;box-shadow:0 8px 20px rgba(40,40,90,.3)}
-  .card .foot a.xpost:hover{box-shadow:var(--glow-c);transform:translateY(-1px)}
-  .card .foot a.dl{border:1px solid rgba(255,111,165,.55);color:var(--pink);background:rgba(255,170,210,.12)}
-  .card .foot a.dl:hover{box-shadow:var(--glow-p);transform:translateY(-1px)}
-  .card .foot span.soon{color:var(--ink-soft);border:1px dashed var(--line)}
-  .empty{display:none;text-align:center;padding:64px 20px;color:var(--ink-soft)}
-  .empty .big{font-family:"Zen Maru Gothic",sans-serif;font-size:21px;font-weight:700;color:var(--ink);margin:0 0 8px}
-  .empty button{
-    margin-top:16px;border:1px solid rgba(34,184,230,.55);background:var(--glass-strong);color:var(--cyan-deep);
-    border-radius:999px;padding:10px 22px;font-weight:700;box-shadow:var(--glow-c);
-  }
+  .card .foot a,.card .foot span.soon{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:8px 15px;border-radius:999px;font-size:13px;font-weight:800;text-decoration:none}
+  .card .foot a.xpost{background:var(--ink);color:#fff8ec}
+  .card .foot a.dl{border:2px dashed var(--pink);color:var(--pink-deep);background:#fff}
+  .card .foot span.soon{color:var(--ink2);border:2px dashed var(--line)}
+  .empty{display:none;text-align:center;padding:64px 20px;color:var(--ink2)}
+  .empty .big{font-family:"Zen Maru Gothic",sans-serif;font-size:21px;font-weight:900;color:var(--ink);margin:0 0 8px}
+  .empty button{margin-top:16px;border:2px solid var(--pink);background:#fff;color:var(--pink-deep);border-radius:999px;padding:10px 22px;font-weight:800}
 
   /* ---------- footer ---------- */
   footer{margin-top:48px;padding:0 0 48px}
-  footer .wrap{
-    background:var(--glass);border:1px solid var(--glass-line);border-radius:26px;
-    backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
-    box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.7);
-    padding-top:28px;padding-bottom:28px;
-  }
+  footer .wrap{background:var(--paper);border:2px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding-top:28px;padding-bottom:28px}
   .foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-  footer h3{font-family:"Zen Maru Gothic",sans-serif;font-size:16.5px;margin:0 0 10px}
-  footer p{margin:0;font-size:14px;line-height:1.95;color:var(--ink-soft)}
+  footer h3{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:16.5px;margin:0 0 10px}
+  footer p{margin:0;font-size:14px;line-height:1.95;color:var(--ink2);font-weight:500}
   footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-  footer ul a{
-    display:flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;
-    border:1px solid var(--line);border-radius:16px;background:var(--glass-strong);
-    text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;transition:all .15s ease;
-  }
-  footer ul a small{display:block;font-weight:500;color:var(--ink-soft);font-size:12.5px}
-  footer ul a:hover{border-color:var(--cyan);box-shadow:var(--glow-c);transform:translateY(-1px)}
-  .copyright{margin-top:26px;text-align:center;font-size:12.5px;color:var(--ink-soft)}
+  footer ul a{display:flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border:2px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;color:var(--ink);font-weight:800;font-size:14px}
+  footer ul a small{display:block;font-weight:600;color:var(--ink2);font-size:12.5px}
+  footer ul a:hover{border-color:var(--pink)}
+  .copyright{margin-top:26px;text-align:center;font-size:12.5px;color:var(--ink2);font-weight:700}
 
   /* ---------- lightbox ---------- */
-  dialog{
-    border:1px solid var(--glass-line);border-radius:28px;padding:0;max-width:min(680px,94vw);
-    background:var(--glass-strong);color:var(--ink);
-    backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);
-    box-shadow:0 30px 70px rgba(30,40,90,.4),var(--glow-c),var(--glow-p);overflow:hidden;
-  }
-  dialog::backdrop{background:rgba(16,20,44,.55);backdrop-filter:blur(6px)}
+  dialog{border:2px solid var(--line);border-radius:24px;padding:0;max-width:min(680px,94vw);background:var(--paper);color:var(--ink);box-shadow:0 24px 60px rgba(120,80,40,.35);overflow:hidden}
+  dialog::backdrop{background:rgba(74,52,40,.55)}
   .lb-img{background:#fff}
   .lb-img img{width:100%;max-height:66vh;object-fit:contain;display:block}
   .lb-body{padding:17px 22px 22px}
-  .lb-body .date{font-size:12.5px;font-weight:700;color:var(--cyan-deep);letter-spacing:.08em}
-  .lb-body h2{font-family:"Zen Maru Gothic",sans-serif;margin:4px 0 11px;font-size:22px}
+  .lb-body .date{font-size:12.5px;font-weight:800;color:var(--sky-deep);letter-spacing:.08em}
+  .lb-body h2{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;margin:4px 0 11px;font-size:22px}
   .lb-body .tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:15px}
-  .lb-body .tags span{
-    border:1px solid rgba(34,184,230,.4);background:rgba(120,220,255,.16);color:var(--cyan-deep);
-    border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700;
-  }
+  .lb-body .tags span{border:2px dashed var(--sky);background:#fff;color:var(--sky-deep);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:800}
   .lb-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .lb-actions a,.lb-actions button{
-    display:inline-flex;align-items:center;min-height:42px;padding:9px 17px;border-radius:999px;
-    font-size:13.5px;font-weight:700;text-decoration:none;transition:all .15s ease;
-  }
-  .lb-actions a.xpost{background:linear-gradient(94deg,#232a3d,#3a2b52);color:#fff}
-  .lb-actions a.dl{border:1px solid rgba(255,111,165,.55);color:var(--pink)}
+  .lb-actions a,.lb-actions button{display:inline-flex;align-items:center;min-height:42px;padding:9px 17px;border-radius:999px;font-size:13.5px;font-weight:800;text-decoration:none}
+  .lb-actions a.xpost{background:var(--ink);color:#fff8ec}
+  .lb-actions a.dl{border:2px dashed var(--pink);color:var(--pink-deep);background:#fff}
   .lb-actions .spacer{flex:1}
-  .lb-actions button{border:1px solid var(--line);background:var(--glass);color:var(--ink)}
-  .lb-actions button:hover,.lb-actions a:hover{box-shadow:var(--glow-c)}
-  .lb-close{
-    position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;
-    border:1px solid var(--glass-line);background:var(--glass-strong);color:var(--ink);
-    font-size:17px;line-height:1;z-index:3;box-shadow:var(--glow-p);
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  }
+  .lb-actions button{border:2px solid var(--line);background:#fff;color:var(--ink)}
+  .lb-close{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:17px;line-height:1;z-index:3}
 
   @media (max-width:760px){
-    .hero{grid-template-columns:1fr;padding:36px 18px 26px;gap:26px}
-    .hero-fig{max-width:330px;margin:0 auto;width:100%}
+    .hero{padding:34px 16px 24px}
+    .chars{grid-template-columns:repeat(2,1fr);max-width:420px}
     .grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:15px}
     .card h2{font-size:15.5px}
     .card .body{padding:11px 13px 14px}
     .card .ph{padding:9px 9px 0}
     .foot-grid{grid-template-columns:1fr}
-    .toolbar{top:6px}
-    .toolbar .wrap{border-radius:20px}
+    .controls{top:6px}
   }
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important;animation:none !important;scroll-behavior:auto}
@@ -295,49 +191,64 @@
 <body>
 
 <header class="wrap hero">
-  <div>
-    <h1>かわいい<br /><span class="blue">イラスト</span><span class="pink">ギャラリー</span> 🌸</h1>
-    <p class="lead">
-      青いオーバーオールの丸い白猫を中心に、季節のかわいいイラストを毎日投稿しています。
-      ボールペンの落書きみたいな、手描きのゆるいタッチが自慢です。
-      気に入った絵はフリー素材として使ってくださいね。
-    </p>
-    <div class="badges">
-      <span class="badge">✏️ AIで作成しました</span>
-      <span class="badge pink">フリー素材です。フォローお願いします🙇‍♀️</span>
-    </div>
-    <nav class="links" aria-label="リンク">
-      <a class="btn x" href="https://x.com/illust20261224" target="_blank" rel="noopener">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/></svg>
-        @illust20261224 をフォロー
-      </a>
-      <a class="btn sister" href="../popdo/" target="_blank" rel="noopener">
-        姉妹ギャラリー「渋谷原宿ポップ堂」→
-      </a>
-    </nav>
+  <span class="kicker">SHOWA RETRO ANIMAL</span>
+  <h1><span class="pink">かわいい</span>イラスト<br /><span class="sky">ギャラリー</span> 🌸</h1>
+  <p class="lead">
+    昭和レトロな4キャラ、キリン・子ブタ・羊・子グマが毎日おでかけ。
+    レトロ印刷みたいな色と紙の質感で、季節の場面を描いています。
+    気に入った絵はフリー素材として使ってくださいね。
+  </p>
+  <div class="chars">
+    <figure class="char-card"><img src="img/retro-kirin-fuyu-asa-20261220.webp" alt="キリン" /><figcaption>キリン<small>赤い水玉スカーフ</small></figcaption></figure>
+    <figure class="char-card"><img src="img/retro-kobuta-ichigo-20261220.webp" alt="子ブタ" /><figcaption>子ブタ<small>さくらんぼのイヤリング</small></figcaption></figure>
+    <figure class="char-card"><img src="img/retro-hitsuji-oyasumi-20261220.webp" alt="羊" /><figcaption>羊<small>毛に小さな花</small></figcaption></figure>
+    <figure class="char-card"><img src="img/retro-koguma-hachimitsu-20261220.webp" alt="子グマ" /><figcaption>子グマ<small>はちみつ壺が相棒</small></figcaption></figure>
   </div>
-  <figure class="hero-fig">
-    <span class="tape" aria-hidden="true"></span>
-    <img src="img/de69103e0f352894.webp" alt="メインキャラクター：青いオーバーオールを着た丸い白猫のボールペン落書き風イラスト" />
-    <figcaption>メインキャラは、青いオーバーオールの白猫です 🐱</figcaption>
-  </figure>
+  <div class="badges">
+    <span class="badge">#AIイラスト</span>
+    <span class="badge sky">フリー素材です。フォローお願いします🙇‍♀️</span>
+  </div>
+  <nav class="links" aria-label="リンク">
+    <a class="btn x" href="https://x.com/illust20261224" target="_blank" rel="noopener">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/></svg>
+      @illust20261224 をフォロー
+    </a>
+    <a class="btn sister" href="../nihonga-cat/">姉妹ギャラリー「日本画と猫」→</a>
+    <a class="btn sister" href="../popdo/">「渋谷原宿ポップ堂」→</a>
+  </nav>
 </header>
 
-<div class="toolbar">
-  <div class="wrap">
-    <div class="search-row">
-      <div class="search-box">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="q" type="search" placeholder="タイトル・タグ・日付で検索（例：白猫、クリスマス、12/17）" aria-label="作品を検索" autocomplete="off" />
-        <button class="clear-btn" id="clearQ" aria-label="検索をクリア">×</button>
-      </div>
-      <button type="button" class="tag-toggle" id="tagToggle" aria-expanded="false" aria-controls="tagRow">
-        <span id="tagToggleLabel">🏷 タグで絞り込む</span><span class="chev" aria-hidden="true">▾</span>
-      </button>
-      <span class="count" id="count" aria-live="polite"></span>
+<div class="wrap">
+  <section class="controls collapsed" id="controls" aria-label="作品の検索と絞り込み">
+    <div class="controls-head">
+      <span class="controls-title">検索・タグ</span>
+      <span class="controls-summary" id="controlsSummary"></span>
+      <button class="toggle-btn" id="toggleControls" type="button" aria-expanded="false" aria-controls="controlsBody">＋ 開く</button>
     </div>
-    <div class="tag-row" id="tagRow" role="group" aria-label="タグで絞り込み"></div>
-  </div>
+    <div class="controls-body" id="controlsBody">
+      <div class="row" role="group" aria-label="キャラで絞り込み">
+        <span class="label">キャラ</span>
+        <button type="button" class="char-btn" data-char="all" aria-pressed="true">すべて<small id="c-all"></small></button>
+        <button type="button" class="char-btn" data-char="キリン" aria-pressed="false">キリン<small id="c-0"></small></button>
+        <button type="button" class="char-btn" data-char="子ブタ" aria-pressed="false">子ブタ<small id="c-1"></small></button>
+        <button type="button" class="char-btn" data-char="羊" aria-pressed="false">羊<small id="c-2"></small></button>
+        <button type="button" class="char-btn" data-char="子グマ" aria-pressed="false">子グマ<small id="c-3"></small></button>
+        <button type="button" class="char-btn" data-char="白猫" aria-pressed="false">白猫<small id="c-4"></small></button>
+      </div>
+      <div class="row">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="q" type="search" placeholder="タイトル・タグ・日付で検索（例：キリン、クリスマス、12/20）" aria-label="作品を検索" autocomplete="off" />
+          <button class="clear-btn" id="clearQ" aria-label="検索をクリア">×</button>
+        </div>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+      <div class="row">
+        <span class="label">タグ</span>
+        <div class="tag-row" id="tagRow" role="group" aria-label="タグで絞り込み"></div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <main class="wrap">
@@ -356,9 +267,9 @@
         <h3>このギャラリーについて</h3>
         <p>
           X「かわいいイラスト毎日投稿🌸」（@illust20261224）の公開ギャラリーです。
-          掲載作品はすべて <strong>AIで作成しました</strong>。
+          昭和レトロなキリン・子ブタ・羊・子グマを中心に、毎日投稿しています。
           <strong>フリー素材です</strong>ので、連絡不要で好きに使ってください。
-          フォローお願いします🙇‍♀️
+          フォローお願いします🙇‍♀️ #AIイラスト
         </p>
       </div>
       <div>
@@ -367,19 +278,22 @@
           <li><a href="https://x.com/illust20261224" target="_blank" rel="noopener">
             <span>X @illust20261224<small>かわいいイラスト毎日投稿🌸 — 毎日の新作はこちら</small></span>
           </a></li>
-          <li><a href="../popdo/" target="_blank" rel="noopener">
-            <span>姉妹ギャラリー「渋谷原宿ポップ堂」<small>公開ギャラリー — 原宿ポップ＆病みかわいい系はこちら</small></span>
+          <li><a href="../nihonga-cat/">
+            <span>姉妹ギャラリー「日本画と猫」<small>季節の花と猫の日本画はこちら</small></span>
+          </a></li>
+          <li><a href="../popdo/">
+            <span>姉妹ギャラリー「渋谷原宿ポップ堂」<small>原宿ポップ系はこちら</small></span>
           </a></li>
         </ul>
       </div>
     </div>
-    <p class="copyright">かわいいイラストギャラリー — AIで作成しました／フリー素材です。フォローお願いします🙇‍♀️</p>
+    <p class="copyright">かわいいイラストギャラリー — フリー素材です。フォローお願いします🙇‍♀️ #AIイラスト</p>
   </div>
 </footer>
 
 <dialog id="lightbox" aria-labelledby="lbTitle">
   <button class="lb-close" id="lbClose" aria-label="閉じる">×</button>
-  <div class="lb-img"><img id="lbImg" src="img/de69103e0f352894.webp" alt="" /></div>
+  <div class="lb-img"><img id="lbImg" src="img/retro-kirin-fuyu-asa-20261220.webp" alt="" /></div>
   <div class="lb-body">
     <div class="date" id="lbDate"></div>
     <h2 id="lbTitle"></h2>
@@ -399,8 +313,8 @@
  * 作品データ（新しい順）
  * ---------------------------------------------------------------
  * タグの付け替え・追加は、各作品の tags 配列を書き換えるだけです。
- * 検索とタグ絞り込みはこの配列から自動で組み立てられます。
- * 新しい作品は先頭に1件足し、画像を assets/ に置いてください。
+ * 検索・キャラ絞り込み・タグ絞り込みはこの配列から自動で組み立てられます。
+ * 新しい作品は先頭に1件足し、画像を img/ に置いてください。
  * x は X投稿URL（未投稿なら null）。
  */
 var WORKS = [
@@ -498,7 +412,7 @@ var WORKS = [
     tags:["ファンタジー","踊り子","自己紹介","水彩"], x:null }
 ];
 
-var state = { q:"", tag:null };
+var state = { q:"", tag:null, char:"all" };
 var grid = document.getElementById("grid");
 var emptyEl = document.getElementById("empty");
 var countEl = document.getElementById("count");
@@ -520,6 +434,7 @@ function dateKeys(d){
           m+"月"+day+"日", p[0]+"年"+m+"月"+day+"日", p[1]+p[2]].join(" ");
 }
 function matches(w){
+  if (state.char !== "all" && w.tags.indexOf(state.char) === -1 && w.title.indexOf(state.char) === -1) return false;
   if (state.tag && w.tags.indexOf(state.tag) === -1) return false;
   var q = state.q.trim().toLowerCase();
   if (!q) return true;
@@ -553,6 +468,13 @@ function renderTags(){
 function render(){
   var list = visibleWorks();
   countEl.innerHTML = "<b>" + list.length + "</b> / " + WORKS.length + " 作品";
+  var sum = (state.char === "all" ? "すべてのキャラ" : state.char) + " ・ " + list.length + "点";
+  if (state.tag) sum += " ・ #" + state.tag;
+  if (state.q.trim()) sum += " ・ 「" + state.q.trim() + "」で検索中";
+  document.getElementById("controlsSummary").textContent = sum;
+  document.querySelectorAll("[data-char]").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-char") === state.char ? "true" : "false");
+  });
   emptyEl.style.display = list.length ? "none" : "block";
   grid.innerHTML = list.map(function(w){
     var i = WORKS.indexOf(w);
@@ -572,21 +494,27 @@ function render(){
   renderTags();
 }
 
-var tagToggle = document.getElementById("tagToggle");
-var tagRow = document.getElementById("tagRow");
-function syncTagToggle(){
-  var label = document.getElementById("tagToggleLabel");
-  label.textContent = state.tag ? "🏷 #" + state.tag + " で絞り込み中" : "🏷 タグで絞り込む";
-  tagToggle.classList.toggle("active", !!state.tag);
-}
-tagToggle.addEventListener("click", function(){
-  var open = tagRow.classList.toggle("open");
-  tagToggle.setAttribute("aria-expanded", open ? "true" : "false");
+var controlsEl = document.getElementById("controls");
+var toggleBtn = document.getElementById("toggleControls");
+toggleBtn.addEventListener("click", function(){
+  var collapsed = controlsEl.classList.toggle("collapsed");
+  toggleBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+  toggleBtn.textContent = collapsed ? "＋ 開く" : "－ 閉じる";
 });
+document.querySelectorAll("[data-char]").forEach(function(b){
+  b.addEventListener("click", function(){ state.char = b.getAttribute("data-char"); render(); });
+});
+(function(){
+  var chars = ["キリン","子ブタ","羊","子グマ","白猫"];
+  document.getElementById("c-all").textContent = WORKS.length;
+  chars.forEach(function(c,i){
+    var n = WORKS.filter(function(w){ return w.tags.indexOf(c) !== -1 || w.title.indexOf(c) !== -1; }).length;
+    document.getElementById("c-" + i).textContent = n;
+  });
+})();
 function setTag(t){
   state.tag = (state.tag === t || !t) ? null : t;
   render();
-  syncTagToggle();
 }
 
 document.getElementById("tagRow").addEventListener("click", function(e){
@@ -610,10 +538,9 @@ clearBtn.addEventListener("click", function(){
   render(); qInput.focus();
 });
 document.getElementById("resetBtn").addEventListener("click", function(){
-  qInput.value = ""; state.q = ""; state.tag = null;
+  qInput.value = ""; state.q = ""; state.tag = null; state.char = "all";
   clearBtn.style.display = "none";
   render();
-  syncTagToggle();
 });
 
 /* ---- lightbox ---- */
