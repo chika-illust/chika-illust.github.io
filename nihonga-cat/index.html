@@ -80,6 +80,7 @@
   .tag-chip small{font-size:.72rem;color:var(--ink2);margin-left:.35rem}
   .tag-chip[aria-pressed="true"]{background:var(--shu);border-color:transparent;color:#fff7ea}
   .tag-chip[aria-pressed="true"] small{color:rgba(255,247,234,.85)}
+  .tag-etc{border:1px dashed var(--line);background:transparent;color:var(--ink2);border-radius:999px;padding:.3rem .8rem;font-size:.88rem;font-weight:600;cursor:default}
   .search{flex:1 1 180px;position:relative}
   .search input{width:100%;border:1px solid var(--line);border-radius:999px;background:var(--paper);padding:.5rem 1rem .5rem 2.4rem}
   .search svg{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);width:1rem;height:1rem;stroke:var(--ink2)}
@@ -464,6 +465,8 @@ function renderTags(){
   tags.forEach(function(t){
     html += '<button type="button" class="tag-chip" data-tag="' + esc(t) + '" aria-pressed="' + (state.tag === t) + '">#' + esc(t) + '<small>' + counts[t] + '</small></button>';
   });
+  /* まだ他にもタグがある場合は「…etc」を表示（表示専用） */
+  if (Object.keys(counts).length > tags.length) html += '<span class="tag-etc" aria-hidden="true">…etc</span>';
   document.getElementById("tagRow").innerHTML = html;
 }
 
