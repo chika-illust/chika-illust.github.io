@@ -453,7 +453,9 @@ function renderTags(){
   });
   var tags = Object.keys(counts).sort(function(a,b){
     return counts[b] - counts[a] || a.localeCompare(b, "ja");
-  });
+  }).slice(0, 10);
+  /* 選択中タグが上位10位外でも、解除できるよう表示に含める */
+  if (state.tag && tags.indexOf(state.tag) === -1) tags.push(state.tag);
   var html = '<button type="button" class="tag-chip' + (state.tag ? "" : " on") +
     '" data-tag="">すべて<span class="n">' + WORKS.length + '</span></button>';
   tags.forEach(function(t){
