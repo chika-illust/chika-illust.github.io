@@ -76,6 +76,10 @@
   .season-btn[data-season="autumn"][aria-pressed="true"]{background:var(--autumn)}
   .season-btn[data-season="winter"][aria-pressed="true"]{background:var(--winter)}
   .season-btn[aria-pressed="true"] small{color:rgba(255,247,234,.85)}
+  .tag-chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:.3rem .8rem;font-size:.88rem;font-weight:700;transition:all .15s}
+  .tag-chip small{font-size:.72rem;color:var(--ink2);margin-left:.35rem}
+  .tag-chip[aria-pressed="true"]{background:var(--shu);border-color:transparent;color:#fff7ea}
+  .tag-chip[aria-pressed="true"] small{color:rgba(255,247,234,.85)}
   .search{flex:1 1 180px;position:relative}
   .search input{width:100%;border:1px solid var(--line);border-radius:999px;background:var(--paper);padding:.5rem 1rem .5rem 2.4rem}
   .search svg{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);width:1rem;height:1rem;stroke:var(--ink2)}
@@ -184,6 +188,10 @@
         <input id="q" type="search" placeholder="桜、白猫、雪… キーワードで検索" aria-label="キーワードで検索">
       </div>
     </div>
+    <div class="row" role="group" aria-label="タグで絞り込み">
+      <span class="label">タグ</span>
+      <span id="tagRow" style="display:contents"></span>
+    </div>
     <div class="row">
       <span class="label">壁紙サイズ</span>
       <select id="sizeSelect" aria-label="壁紙のサイズを選ぶ"></select>
@@ -267,6 +275,9 @@
 
 <script>
 var WORKS = [
+  { id:"manryo", title:"万両とサビ猫", season:"winter", seasonLabel:"冬",
+    img:"img/manryo-sabi-20261225.webp", cat:"サビ猫", tags:["万両","サビ猫","赤い実","霜","クリスマス","朝","短冊"],
+    fx:38, fy:72, alt:"クリスマスの朝、霜の石畳を歩きながら雪をかぶった万両の赤い実を見上げるサビ猫と霧の遠山の日本画" },
   { id:"christmasrose", title:"クリスマスローズとハチワレ猫", season:"winter", seasonLabel:"冬",
     img:"img/christmasrose-hachiware-20261224.webp", cat:"ハチワレ猫", tags:["クリスマスローズ","ハチワレ","雪","夜","クリスマスイブ","顔アップ","掛け軸"],
     fx:50, fy:45, alt:"クリスマスイブの雪の夜、クリスマスローズに鼻を近づけるハチワレ猫の顔アップと遠くの窓明かりの日本画" },
@@ -359,7 +370,7 @@ var SIZES = [
   ]}
 ];
 
-var state = { season:"all", q:"", size:null, work:null, posX:50, posY:50, zoom:100 };
+var state = { season:"all", q:"", tag:null, size:null, work:null, posX:50, posY:50, zoom:100 };
 var imgCache = {};
 
 function allSizes(){
@@ -394,6 +405,7 @@ function fillSizeSelect(sel){
 function updateSummary(){
   var seasonName = {all:"すべての季節", spring:"春", summer:"夏", autumn:"秋", winter:"冬"}[state.season];
   var text = seasonName;
+  if (state.tag) text += "・#" + state.tag;
   if (state.q.trim()) text += "・「" + state.q.trim() + "」";
   if (state.size) text += "・" + state.size.name + " " + state.size.w + "×" + state.size.h;
   document.getElementById("controlsSummary").textContent = text;
@@ -436,10 +448,30 @@ function renderCounts(){
   });
 }
 
+/* タグ一覧は登録数が多い順に上位10個だけ表示（検索は全タグ対象） */
+function renderTags(){
+  var counts = {};
+  WORKS.forEach(function(w){
+    w.tags.forEach(function(t){ counts[t] = (counts[t] || 0) + 1; });
+  });
+  var tags = Object.keys(counts).sort(function(a,b){
+    return counts[b] - counts[a] || a.localeCompare(b, "ja");
+  }).slice(0, 10);
+  /* 選択中タグが上位10位外でも、解除できるよう表示に含める */
+  if (state.tag && tags.indexOf(state.tag) === -1) tags.push(state.tag);
+  var esc = function(t){ return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); };
+  var html = '<button type="button" class="tag-chip" data-tag="" aria-pressed="' + (!state.tag) + '">すべて<small>' + WORKS.length + '</small></button>';
+  tags.forEach(function(t){
+    html += '<button type="button" class="tag-chip" data-tag="' + esc(t) + '" aria-pressed="' + (state.tag === t) + '">#' + esc(t) + '<small>' + counts[t] + '</small></button>';
+  });
+  document.getElementById("tagRow").innerHTML = html;
+}
+
 function filtered(){
   var q = state.q.trim();
   return WORKS.filter(function(w){
     if (state.season !== "all" && w.season !== state.season) return false;
+    if (state.tag && w.tags.indexOf(state.tag) === -1) return false;
     if (!q) return true;
     var hay = w.title + " " + w.cat + " " + w.seasonLabel + " " + w.tags.join(" ");
     return hay.indexOf(q) !== -1;
@@ -593,6 +625,13 @@ document.querySelectorAll(".season-btn").forEach(function(btn){
 document.getElementById("q").addEventListener("input", function(e){
   state.q = e.target.value; renderGrid();
 });
+document.getElementById("tagRow").addEventListener("click", function(e){
+  var b = e.target.closest("[data-tag]");
+  if (!b) return;
+  var t = b.getAttribute("data-tag") || null;
+  state.tag = (state.tag === t) ? null : t;
+  renderTags(); renderGrid();
+});
 document.getElementById("sizeSelect").addEventListener("change", function(e){ setSizeByKey(e.target.value); });
 document.getElementById("sizeSelect2").addEventListener("change", function(e){ setSizeByKey(e.target.value); });
 document.getElementById("fitDevice").addEventListener("click", function(){
@@ -650,6 +689,7 @@ state.size = allSizes()[4]; /* iPhone 17 */
 fillSizeSelect(document.getElementById("sizeSelect"));
 fillSizeSelect(document.getElementById("sizeSelect2"));
 renderCounts();
+renderTags();
 renderGrid();
 applySize();
 setInterval(updateClock, 30000);
