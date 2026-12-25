@@ -119,6 +119,7 @@
   .tag-chip:hover{border-color:var(--pink);transform:translateY(-1px)}
   .tag-chip.on{background:var(--pink-deep);border-color:transparent;color:#fff}
   .tag-chip.on .n{color:rgba(255,255,255,.85)}
+  .tag-etc{border:2px dashed var(--line);background:transparent;color:var(--ink2);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600;cursor:default}
 
   /* ---------- grid ---------- */
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(242px,1fr));gap:24px;padding:34px 0 12px}
@@ -463,6 +464,8 @@ function renderTags(){
       '" data-tag="' + esc(t) + '">#' + esc(t) +
       '<span class="n">' + counts[t] + '</span></button>';
   });
+  /* まだ他にもタグがある場合は「…etc」を表示（表示専用） */
+  if (Object.keys(counts).length > tags.length) html += '<span class="tag-etc" aria-hidden="true">…etc</span>';
   document.getElementById("tagRow").innerHTML = html;
 }
 
