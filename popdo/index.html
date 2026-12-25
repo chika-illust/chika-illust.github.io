@@ -915,7 +915,9 @@ function renderTagCloud(){
   });
   var tags = Object.keys(counts).sort(function(a, b){
     return counts[b] - counts[a] || a.localeCompare(b, "ja");
-  });
+  }).slice(0, 10);
+  /* 選択中タグが上位10位外でも、解除できるよう表示に含める */
+  state.tags.forEach(function(t){ if (tags.indexOf(t) === -1) tags.push(t); });
   var toggle = $("tagToggle"), panel = $("tagPanel"), selected = $("tagSelected");
   toggle.setAttribute("aria-expanded", state.tagsOpen ? "true" : "false");
   panel.hidden = !state.tagsOpen;
